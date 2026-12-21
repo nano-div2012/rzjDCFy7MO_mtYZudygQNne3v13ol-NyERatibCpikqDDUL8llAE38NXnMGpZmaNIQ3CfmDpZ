@@ -1,0 +1,20 @@
+.profile-groups { display:flex; gap:10px; overflow-x:auto; padding:2px 2px 9px; scrollbar-width:thin; }
+.profile-group-card { display:flex; flex:0 0 178px; align-items:center; gap:9px; min-width:0; min-height:66px; padding:8px; border:1px solid #d3d3d3; border-radius:2px; background:#fff; color:#444; text-align:left; cursor:pointer; }
+.profile-group-card:hover,.profile-group-card:focus-visible { border-color:#8dbdd5; background:#f8fcff; outline-color:#00a2e8; }
+.profile-group-badge { display:grid; flex:0 0 44px; place-items:center; width:44px; height:44px; border:1px solid #9ab9cb; color:#245b82; background:linear-gradient(#e3f5ff,#acd8f1); font-size:21px; font-weight:700; }
+img.profile-group-badge { object-fit:cover; }
+.profile-group-copy { display:flex; min-width:0; flex-direction:column; gap:3px; }
+.profile-group-card strong { min-width:0; overflow:hidden; color:#0075b8; font-size:14px; text-overflow:ellipsis; white-space:nowrap; }
+.profile-group-card small { color:#888; font-size:11px; white-space:nowrap; }
+.profile-group-view { position:relative; width:min(430px,calc(100% - 32px)); min-height:172px; padding:42px 58px 22px; border:1px solid #aaa; border-radius:5px; color:#333; background:#fff; box-shadow:0 8px 32px #0004; }
+.profile-group-view::backdrop { background:#0007; }
+.group-view-content { text-align:center; }
+.group-view-content strong { color:#0075b8; font-size:22px; font-weight:700; }
+.group-view-content p { min-height:38px; margin:10px 0; color:#666; font-size:14px; line-height:1.4; overflow-wrap:anywhere; }
+.group-view-content span { color:#888; font-size:12px; }
+.group-view-arrow,.group-view-close { position:absolute; display:grid; place-items:center; border:0; color:#555; background:transparent; cursor:pointer; }
+.group-view-arrow { top:50%; width:38px; height:48px; transform:translateY(-50%); font-size:42px; line-height:1; }
+.group-view-previous { left:9px; } .group-view-next { right:9px; }
+.group-view-close { top:5px; right:9px; width:30px; height:30px; font-size:26px; }
+.group-view-arrow:hover,.group-view-close:hover { color:#0075b8; background:#f2f2f2; }
+@media(max-width:540px) { .profile-group-card { flex-basis:162px; } .profile-group-view { padding-right:48px; padding-left:48px; } }

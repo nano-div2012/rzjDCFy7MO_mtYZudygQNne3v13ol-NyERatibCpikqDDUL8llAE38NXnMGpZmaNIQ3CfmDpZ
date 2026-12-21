@@ -1,0 +1,6 @@
+.admin-command-list { position: absolute; z-index: 35; top: 62px; right: 14px; width: min(440px, calc(100% - 28px)); max-height: calc(100% - 85px); overflow: auto; padding: 14px; border: 1px solid #777; background: rgba(35,35,35,.94); color: #fff; font: 16px "Source Sans Pro", Arial, sans-serif; box-shadow: 0 3px 12px #0005; }
+.admin-command-list button { float: right; border: 0; background: transparent; color: #fff; font-size: 23px; cursor: pointer; line-height: 20px; }
+.admin-command-list pre { margin: 12px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.7 "Source Sans Pro", Arial, sans-serif; }
+.admin-flight-hint { position: absolute; z-index: 25; top: 34px; left: 0; right: 0; padding: 3px 8px; background: #000; color: #fff; text-align: center; font: 16px/20px "Source Sans Pro", Arial, sans-serif; pointer-events: none; }
+#game.admin-terminated .menu-overlay { z-index: 3001; }
+#game:has(.menu-overlay:not([hidden])) .admin-command-list { visibility: hidden; }

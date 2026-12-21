@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="./runtime-state.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XBOX Launcher</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./xbox.css">
+  <script type="importmap">
+    {"imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+    }}
+  </script>
+</head>
+<body>
+  <div class="xbox-backdrop" aria-hidden="true"></div>
+  <div class="xbox-shell">
+    <section class="splash" id="splash" aria-label="Press any button to begin">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAANCAMAAAAucZheAAAAwFBMVEW5EyLQFxrgk5W8GBzPWFzNUVXDMzjAHiPBJyzHPEDHPEDoen7cfoLsv8EAAAD+/Pz76Oj21dbzxsivAADtt7jhlZfUZmrnpae0AgXFNDnYdXjCKC3dhonOVFi4CA28FRmYAADFNDnFNzzOVVi8FhzTZ2vafoG6GxzAJSnCKi/JRUnMSk7BJyzLSEx/AAC9Gh68FhzLSEvQXWBVAAC/ICXEMzfHNTvRXmLXdHf73+C+ISa+JSrDHR3BHibCKi/ii47aoQ1oAAAAQHRSTlMYJe1ZoX5fluqd2P/I+gD/////FP767vomivNv9c1POwhyrO5L1PYNN4iWs1HUB2SQ8tgEi9D27tD/NWYRQtX61wfg5wAAAfpJREFUeNqFU4dy2zAMlWOnuwS4KWpY1rK8tx0nafL/fxVQTq/ttXflSQcQeHwEH8GITcdjN2X/GQH0/M9MxDpv05i852TS9aGicE6SlWQdTdfrgj22tg2gdVH8XCmlvBH8UIAhF1thJOsm8+yh1ZdhMs8ar82RpnffPtffASdsOc+ybJH0C2VpsnjwTsAnjDkPoBK2FxyBvN3N8jPRA4hdAEkTQqA3+WwpSwXwNQkEtQVBzkxQrnIP0DYeAT3ofcMBDMcqUyDoS8YWrNbId6kwJ1qvy+gXgdzTPqA+NnDJS9pIgx8GzjvOv6wUaEvljRUs3EYAFYKUSpN1r0GuQT2xDdEY2rACLnioE2/WckAE++kO1HigYMSWAlZZyLxu32/BhRxbYAACN6iQp77ZobCW7ApRG869BuvoCCM2FDDaWiIQplczYjIFm+cpBVpN6uHFg98e5tjmdIvyHviWjoQ6gDSYZcnxRHr3Spu4CwQeuE4VGOeOClPULwLSTXxVdajwHjAlXtuDWsArgjpfASsfKOwsEDR0XJ0ZuonpanFCcSQt0hfRNwebK05DVFUAVWEizMwIXeeZAF5FRMAmi/ipvrWVLJbGf0hebXre+zJEujiM2YBASf2YkJ90zMUTyVzpVy5owAaH33tbymlEXUr/nw/k8NcruPXyGzpHR/Aov6flAAAAAElFTkSuQmCC" alt="LARPBLOX" class="splash-logo">
+      <button class="begin-button" id="begin-button" type="button">Press Any Button To Begin</button>
+    </section>
+
+    <div class="launcher" id="launcher" hidden>
+      <header class="launcher-header">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAANCAMAAAAucZheAAAAwFBMVEW5EyLQFxrgk5W8GBzPWFzNUVXDMzjAHiPBJyzHPEDHPEDoen7cfoLsv8EAAAD+/Pz76Oj21dbzxsivAADtt7jhlZfUZmrnpae0AgXFNDnYdXjCKC3dhonOVFi4CA28FRmYAADFNDnFNzzOVVi8FhzTZ2vafoG6GxzAJSnCKi/JRUnMSk7BJyzLSEx/AAC9Gh68FhzLSEvQXWBVAAC/ICXEMzfHNTvRXmLXdHf73+C+ISa+JSrDHR3BHibCKi/ii47aoQ1oAAAAQHRSTlMYJe1ZoX5fluqd2P/I+gD/////FP767vomivNv9c1POwhyrO5L1PYNN4iWs1HUB2SQ8tgEi9D27tD/NWYRQtX61wfg5wAAAfpJREFUeNqFU4dy2zAMlWOnuwS4KWpY1rK8tx0nafL/fxVQTq/ttXflSQcQeHwEH8GITcdjN2X/GQH0/M9MxDpv05i852TS9aGicE6SlWQdTdfrgj22tg2gdVH8XCmlvBH8UIAhF1thJOsm8+yh1ZdhMs8ar82RpnffPtffASdsOc+ybJH0C2VpsnjwTsAnjDkPoBK2FxyBvN3N8jPRA4hdAEkTQqA3+WwpSwXwNQkEtQVBzkxQrnIP0DYeAT3ofcMBDMcqUyDoS8YWrNbId6kwJ1qvy+gXgdzTPqA+NnDJS9pIgx8GzjvOv6wUaEvljRUs3EYAFYKUSpN1r0GuQT2xDdEY2rACLnioE2/WckAE++kO1HigYMSWAlZZyLxu32/BhRxbYAACN6iQp77ZobCW7ApRG869BuvoCCM2FDDaWiIQplczYjIFm+cpBVpN6uHFg98e5tjmdIvyHviWjoQ6gDSYZcnxRHr3Spu4CwQeuE4VGOeOClPULwLSTXxVdajwHjAlXtuDWsArgjpfASsfKOwsEDR0XJ0ZuonpanFCcSQt0hfRNwebK05DVFUAVWEizMwIXeeZAF5FRMAmi/ipvrWVLJbGf0hebXre+zJEujiM2YBASf2YkJ90zMUTyVzpVy5owAaH33tbymlEXUr/nw/k8NcruPXyGzpHR/Aov6flAAAAAElFTkSuQmCC" alt="LARPBLOX" class="header-logo">
+        <nav class="launcher-nav" aria-label="XBOX menu">
+          <button class="nav-button active" type="button" data-page="home">Home</button>
+          <button class="nav-button" type="button" data-page="avatar">Avatar</button>
+          <button class="nav-button" type="button" data-page="games">Games</button>
+          <button class="nav-button" type="button" disabled aria-disabled="true">Friends</button>
+          <button class="nav-button" type="button" data-page="robux">Robux</button>
+        </nav>
+      </header>
+
+      <main class="launcher-stage">
+        <section class="launcher-page active" id="page-home" aria-label="Home">
+          <div class="home-columns">
+            <div class="home-profile-column">
+              <div class="section-label" id="home-player-name">Player</div>
+              <button class="profile-tile selectable" type="button" data-page="avatar" aria-label="Open Avatar">
+                <img id="xbox-home-character" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAwFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALOy8QAAAAQHRSTlMA+ksxcbHPkQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD1lO1wAAALVJREFUeNrtlcEOwzAIQ4sh8P9/vGRqVtT0MKi2aRI+cWheShLsbSuVSh8Wy1FDEgAle7GI4gQQ0ayNqIUB0gHY6+Zgb8t+Dhgt8B0Au0WSOcS+rbgrReYluZJrsEqlf82Eq/GNWALplcdZALB+3C1OI6m0eFgLpROW7aK+2k5NsDP5VBMajleQJ1joBI9o2zflFm5g5pkKbxioVLAMwhRSD9rmcs0GE54/oXJnqgCUt5RKX9EDzqAB1CxoqLUAAAAASUVORK5CYII=" alt="Your LARPBLOX character">
+              </button>
+            </div>
+            <div class="home-favorites-column">
+              <div class="section-label">Favorites</div>
+              <div id="xbox-favorites"></div>
+              <button class="more-button selectable" type="button" data-page="games" aria-label="More favorites">···</button>
+            </div>
+            <div class="home-featured-column">
+              <div class="section-label">Featured</div>
+              <div class="featured-grid" id="xbox-featured"></div>
+              <button class="more-button selectable" type="button" data-page="games" aria-label="More featured games">···</button>
+            </div>
+          </div>
+          <div class="corner-hint"><span class="xbox-key">Q</span> Quit</div>
+        </section>
+
+        <section class="launcher-page" id="page-avatar" aria-label="Avatar" hidden>
+          <div class="avatar-layout">
+            <div class="avatar-preview">
+              <div class="section-label" id="avatar-player-name">Player</div>
+              <div class="avatar-glow"><img id="xbox-avatar-character" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAwFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALOy8QAAAAQHRSTlMA+ksxcbHPkQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD1lO1wAAALVJREFUeNrtlcEOwzAIQ4sh8P9/vGRqVtT0MKi2aRI+cWheShLsbSuVSh8Wy1FDEgAle7GI4gQQ0ayNqIUB0gHY6+Zgb8t+Dhgt8B0Au0WSOcS+rbgrReYluZJrsEqlf82Eq/GNWALplcdZALB+3C1OI6m0eFgLpROW7aK+2k5NsDP5VBMajleQJ1joBI9o2zflFm5g5pkKbxioVLAMwhRSD9rmcs0GE54/oXJnqgCUt5RKX9EDzqAB1CxoqLUAAAAASUVORK5CYII=" alt="Your LARPBLOX character"></div>
+            </div>
+            <div class="avatar-catalog">
+              <div class="avatar-items" id="avatar-items">
+                <div class="avatar-collection-group">
+                  <div class="section-label">My Collection</div>
+                  <div class="avatar-row" id="avatar-collection" aria-label="My Collection"></div>
+                </div>
+                <div class="avatar-catalog-group">
+                  <div class="section-label avatar-catalog-label">Catalog</div>
+                  <div class="avatar-row" id="avatar-catalog" aria-label="Catalog"></div>
+                </div>
+              </div>
+              <div class="avatar-category-buttons" aria-label="Avatar categories">
+                <button class="avatar-category selectable" type="button" data-avatar-category="outfits" aria-pressed="false">Outfits</button>
+                <button class="avatar-category selectable" type="button" data-avatar-category="pants" aria-pressed="false">Pants</button>
+                <button class="avatar-category selectable" type="button" data-avatar-category="shirts" aria-pressed="false">Shirts</button>
+                <button class="avatar-category selectable" type="button" data-avatar-category="tshirts" aria-pressed="false">T-Shirts</button>
+                <button class="avatar-category selectable" type="button" data-avatar-category="hats" aria-pressed="false">Hats</button>
+                <button class="avatar-category selectable" type="button" data-avatar-category="faces" aria-pressed="false">Faces</button>
+                <button class="avatar-category selectable" type="button" data-avatar-category="body" aria-pressed="false">Body</button>
+              </div>
+              <div class="body-colors" id="xbox-body-colors" hidden></div>
+              <p class="avatar-status" id="xbox-avatar-status" role="status"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="launcher-page" id="page-games" aria-label="Games" hidden>
+          <div class="games-columns">
+            <div class="games-group"><div class="section-label">Featured</div><div class="games-grid" data-group="featured"></div></div>
+            <div class="games-group"><div class="section-label">Popular</div><div class="games-grid" data-group="popular"></div></div>
+            <div class="games-group"><div class="section-label">Top Rated</div><div class="games-grid" data-group="rated"></div></div>
+          </div>
+          <button class="corner-hint corner-button selectable" type="button" id="games-search-button"><span class="xbox-key">Q</span> Search</button>
+        </section>
+
+        <section class="launcher-page" id="page-robux" aria-label="Robux" hidden>
+          <p class="robux-intro">Get Robux to buy great new looks for your Avatar, plus perks and abilities in games.</p>
+          <div class="robux-grid">
+            <button class="robux-card selectable" type="button" data-robux="400"><img src="./xbox-assets/robux-1.png" alt="400 Robux for $4.99"></button>
+            <button class="robux-card selectable" type="button" data-robux="800"><img src="./xbox-assets/robux-2.png" alt="800 Robux for $9.99"></button>
+            <button class="robux-card selectable" type="button" data-robux="1,700"><img src="./xbox-assets/robux-3.png" alt="1,700 Robux for $19.99"></button>
+            <button class="robux-card selectable" type="button" data-robux="4,500"><img src="./xbox-assets/robux-4.png" alt="4,500 Robux for $49.99"></button>
+            <button class="robux-card selectable" type="button" data-robux="10,000"><img src="./xbox-assets/robux-5.png" alt="10,000 Robux for $99.99"></button>
+            <button class="robux-card selectable" type="button" data-robux="22,500"><img src="./xbox-assets/robux-6.png" alt="22,500 Robux for $199.99"></button>
+          </div>
+          <div class="robux-balance">My Balance: <span class="green-robux">R$</span> <span id="launcher-balance">0</span></div>
+        </section>
+
+        <section class="launcher-page preview-page" id="page-preview" aria-label="Game preview" hidden>
+          <button class="preview-back selectable" type="button" id="preview-back"><span class="back-circle">←</span> Home</button>
+          <h1 id="xbox-preview-title">Baseplate</h1>
+          <div class="preview-content">
+            <img class="preview-art" id="xbox-preview-art" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDACAWGBwYFCAcGhwkIiAmMFA0MCwsMGJGSjpQdGZ6eHJmcG6AkLicgIiuim5woNqirr7EztDOfJri8uDI8LjKzsb/2wBDASIkJDAqMF40NF7GhHCExsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsb/wAARCABAAEADASIAAhEBAxEB/8QAGQABAQEBAQEAAAAAAAAAAAAAAAECAwQF/8QAJxAAAgACCgMAAwAAAAAAAAAAAAEDEQISExQhMUFScaFRU2GB4fD/xAAYAQEBAQEBAAAAAAAAAAAAAAAAAQMCBP/EABYRAQEBAAAAAAAAAAAAAAAAAAASEf/aAAwDAQACEQMRAD8A9SS1I14OiS1I6JvrzMSEjUhIqMpFa8GtA8SKzItFtYoshkEdKoqmbeF7ELxB9nRxTSVqiqZvMHf0y3iBv6YohapJEvEDf0LeDvQolZEkLaDvRLWD7EKSXzwAZtwAAAAAAAADFfSpTxo9gQDr6OGn9Af0hlyOM+BJ0dHMB8X5CxfAyWanyMFR/UwP/9k=" alt="Baseplate game art">
+            <div class="preview-rating"><h2>Rating and Description</h2><div class="rating-line"><span class="thumb-up">♧</span><span class="rating-bars"><i></i><i></i><i></i><i></i><i></i></span><span class="thumb-down">♧</span></div><div class="rating-numbers"><span id="xbox-preview-likes">0</span><span>0</span></div><p id="xbox-preview-description"></p><span id="xbox-favorite-feedback" class="sr-only" role="status"></span></div>
+            <div class="preview-details"><h2>More Details</h2><dl><dt>Published</dt><dd id="xbox-preview-date">—</dd><dt>Visits</dt><dd id="xbox-preview-visits">0</dd><dt>Created By</dt><dd id="xbox-preview-creator">LARPBLOX</dd></dl></div>
+          </div>
+          <div class="preview-actions"><a class="join-button selectable" id="xbox-preview-join" href="./game.html">Join</a><button class="favorite-inline selectable" type="button" id="favorite-button" disabled aria-label="Add to favorites" aria-pressed="false" title="Sign in to favorite games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z"/></svg><span id="xbox-preview-favorite-count">…</span></button></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog class="quit-dialog" id="quit-dialog" aria-labelledby="quit-dialog-title">
+    <div class="quit-panel">
+      <p id="quit-dialog-title">Are you sure you want to go back to the actual home page?</p>
+      <div class="quit-actions">
+        <button class="quit-sure" id="quit-sure" type="button">Sure</button>
+        <button class="quit-no" id="quit-no" type="button">No</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="launcher-notice" id="launcher-notice"><p id="launcher-notice-text"></p><button type="button" id="launcher-notice-close">OK</button></dialog>
+  <audio id="xbox-music" src="./Main Menu.mp3" loop preload="auto"></audio>
+  <script type="application/x-project-module" data-src="./xbox.js"></script>
+  <script type="module" src="./page-start.js"></script>
+</body>
+</html>

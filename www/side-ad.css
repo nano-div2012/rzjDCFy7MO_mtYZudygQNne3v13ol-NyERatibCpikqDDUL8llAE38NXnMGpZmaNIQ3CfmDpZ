@@ -1,0 +1,15 @@
+html:not(.side-ads-ready) [data-side-ad] { visibility: hidden; }
+[data-side-ad] .side-ad-claim { display: block; width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; border: 0; background: #071121; cursor: pointer; }
+[data-side-ad] .side-ad-claim img { display: block; width: 100%; height: 100%; object-fit: fill; }
+[data-side-ad] .side-ad-claim:focus-visible { outline: 3px solid #00a8e8; outline-offset: 2px; }
+[data-side-ad] .side-ad-claim:disabled { cursor: wait; }
+[data-side-ad].has-user-ad .side-ad-claim, [data-side-ad].has-user-ad .side-ad-placeholder, [data-side-ad].has-user-ad .panel-caption { display: none !important; }
+[data-side-ad].has-user-ad [data-user-ad-slot] { margin: 0; }
+html:not(.side-ads-claimed) [data-side-ad] .side-ad-placeholder { display: none; }
+.item-side-ad[data-side-ad] { height: 600px; }
+.develop-ad[data-side-ad] { display: block; padding-left: 20px; }
+html.side-ads-claimed [data-side-ad] .side-ad-claim { display: none; }
+html.side-ads-claimed [data-side-ad] .side-ad-placeholder { display: block; }
+html.side-ads-claimed .develop-ad[data-side-ad] { display: grid; place-items: center; }
+html.side-ads-claimed .item-side-ad[data-side-ad] { height: auto; }
+html.side-ads-claimed .item-side-ad[data-side-ad] .side-ad-placeholder { display: grid; }

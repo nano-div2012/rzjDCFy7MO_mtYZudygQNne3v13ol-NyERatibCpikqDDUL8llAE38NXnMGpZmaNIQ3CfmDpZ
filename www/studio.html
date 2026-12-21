@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="./runtime-state.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LarpBlox Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio.css?classic-rocket-2">
+  <link rel="stylesheet" href="studio-toolbox.css">
+  <link rel="stylesheet" href="studio-gui.css">
+  <link rel="stylesheet" href="badges.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <svg class="studio-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="tool-select" viewBox="0 0 32 32"><path d="M5 3v24l7-7 5 9 4-2-5-9h10z" fill="currentColor"/></symbol>
+    <symbol id="tool-move" viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M16 2l-4 5m4-5 4 5M16 30l-4-5m4 5 4-5M2 16l5-4m-5 4 5 4m23-4-5-4m5 4-5 4"/></symbol>
+    <symbol id="tool-scale" viewBox="0 0 32 32"><rect x="5" y="11" width="16" height="16"/><path d="M17 5h10v10M27 5 14 18"/></symbol>
+    <symbol id="tool-rotate" viewBox="0 0 32 32"><path d="M26 8a12 12 0 1 1-7-4M25 2v8h-8"/></symbol>
+    <symbol id="tool-part" viewBox="0 0 32 32"><path d="m16 2 13 7v14l-13 7L3 23V9z" fill="currentColor" stroke="none"/><path d="m3 9 13 7 13-7M16 16v14" stroke="#7b9ed6"/></symbol>
+    <symbol id="tool-anchor" viewBox="0 0 32 32"><circle cx="16" cy="6" r="3"/><path d="M16 9v18M7 19a9 9 0 0 0 18 0M4 19h6m12 0h6M12 27h8"/></symbol>
+    <symbol id="tool-snap" viewBox="0 0 32 32"><path d="M7 5v13a9 9 0 0 0 18 0V5h-6v13a3 3 0 0 1-6 0V5zM7 10h6m6 0h6"/></symbol>
+    <symbol id="tool-ai" viewBox="0 0 32 32"><path d="M16 2 19 12 29 16 19 20 16 30 13 20 3 16 13 12zM25 2v8M21 6h8"/></symbol>
+    <symbol id="tool-terrain" viewBox="0 0 32 32"><path d="M2 24 9 13l5 5 7-11 9 17zM2 27h28"/></symbol>
+    <symbol id="tool-play" viewBox="0 0 32 32"><path d="M8 3v26l21-13z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="tool-stop" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <div class="studio-app">
+    <div class="studio-menu-bar">
+      <button id="file-toggle" class="menu-tab" type="button" aria-haspopup="menu" aria-expanded="false">FILES</button>
+      <button id="studio-undo" class="quick-icon history-icon" type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 20 20"><path d="M7 5 3 9l4 4M3 9h9a5 5 0 0 1 0 10"/></svg></button>
+      <button id="studio-redo" class="quick-icon history-icon" type="button" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg viewBox="0 0 20 20"><path d="m13 5 4 4-4 4m4-4H8a5 5 0 0 0 0 10"/></svg></button>
+      <button class="menu-tab active" type="button" data-studio-tab="home" aria-pressed="true">HOME</button>
+      <button id="ui-preview-toggle" class="menu-tab ui-preview-toggle" type="button" aria-expanded="false" title="Position UI and preview devices">▣ UI</button>
+      <button class="menu-tab" type="button" data-studio-tab="model" aria-pressed="false">MODEL</button>
+      <button class="menu-tab" type="button" data-studio-tab="avatar" aria-pressed="false">AVATAR</button>
+      <button class="menu-tab" type="button" data-studio-tab="team" aria-pressed="false">TEAM CREATE</button>
+      <span class="studio-title">LarpBlox Studio</span>
+      <a class="studio-close" href="./develop.html" aria-label="Close Studio and return to Develop">×</a>
+    </div>
+    <div id="file-menu" class="file-menu" role="menu" hidden>
+      <button type="button" role="menuitem" data-file="new"><span>New</span><kbd>Ctrl+N</kbd></button>
+      <button type="button" role="menuitem" data-file="open"><span>Open...</span><kbd>Ctrl+O</kbd></button>
+      <button type="button" role="menuitem" data-file="auto-saved"><span>Auto Saved Games</span></button>
+      <button type="button" role="menuitem" data-file="rbxlx"><span>.rbxlx To Game</span></button>
+      <button type="button" role="menuitem" data-file="rbxm"><span>Import .rbxm Model</span></button>
+      <div class="file-separator"></div>
+      <button type="button" role="menuitem" data-file="badges"><span>Badges</span></button>
+      <button type="button" role="menuitem" data-file="save"><span>Save</span><kbd>Ctrl+S</kbd></button>
+      <button type="button" role="menuitem" data-file="save-as"><span>Save As...</span><kbd>Ctrl+Shift+S</kbd></button>
+      <button type="button" role="menuitem" data-file="export-glb"><span>Export as GLB</span></button>
+      <div class="file-separator"></div>
+      <button type="button" role="menuitem" data-file="publish"><span>Publish To LARPBLOX As...</span></button>
+    </div>
+
+    <div class="studio-ribbon" aria-label="Studio tools">
+      <div class="ribbon-group tools-group" data-ribbon-tab="home model avatar">
+        <div class="ribbon-items">
+          <button type="button" class="ribbon-tool active" data-tool="select" aria-pressed="true"><svg><use href="#tool-select"/></svg><span>Select</span></button>
+          <button type="button" class="ribbon-tool" data-tool="move" aria-pressed="false"><svg><use href="#tool-move"/></svg><span>Move</span></button>
+          <button type="button" class="ribbon-tool" data-tool="scale" aria-pressed="false"><svg><use href="#tool-scale"/></svg><span>Scale</span></button>
+          <button type="button" class="ribbon-tool" data-tool="rotate" aria-pressed="false"><svg><use href="#tool-rotate"/></svg><span>Rotate</span></button>
+        </div>
+        <span class="ribbon-caption">Tools</span>
+      </div>
+      <div class="ribbon-group" data-ribbon-tab="model"><div class="ribbon-items constraint-tools">
+        <button type="button" class="ribbon-tool" data-add-constraint="WeldConstraint" title="Connect two selected parts until an explosion breaks the weld"><span class="ribbon-glyph">▰</span><span>Weld</span></button>
+        <button type="button" class="ribbon-tool" data-add-constraint="HingeConstraint" title="Connect two selected parts on a rotating axis"><span class="ribbon-glyph">◎</span><span>Hinge</span></button>
+        <button type="button" class="ribbon-tool" data-add-constraint="RopeConstraint" title="Connect two selected parts with a rope"><span class="ribbon-glyph">⌢</span><span>Rope</span></button>
+        <button type="button" class="ribbon-tool" data-add-constraint="SpringConstraint" title="Connect two selected parts with a spring"><span class="ribbon-glyph">≋</span><span>Spring</span></button>
+      </div><span class="ribbon-caption">Constraints</span></div>
+      <div class="ribbon-group insert-group" data-ribbon-tab="home">
+        <div class="ribbon-items"><button id="add-part" type="button" class="ribbon-tool"><svg><use href="#tool-part"/></svg><span>Part</span></button><button id="add-part-shapes" type="button" class="ribbon-tool shape-menu-toggle" aria-label="Insert a shaped part" aria-haspopup="menu" aria-expanded="false">▾</button><button id="add-ui" type="button" class="ribbon-tool" title="Insert a ScreenGui or UI object"><span class="ribbon-glyph">▤</span><span>UI</span></button><button type="button" class="ribbon-tool" data-tool="terrain" aria-pressed="false"><svg><use href="#tool-terrain"/></svg><span>Terrain</span></button><button id="toolbox-toggle" type="button" class="ribbon-tool" aria-expanded="false" aria-controls="toolbox-panel"><span class="ribbon-glyph">▣</span><span>Toolbox</span></button></div>
+        <span class="ribbon-caption">Insert</span>
+      </div>
+      <div class="ribbon-group edit-group" data-ribbon-tab="home">
+        <div class="ribbon-items">
+          <button id="part-color" type="button" class="ribbon-tool color-tool" aria-label="Part Color" aria-haspopup="dialog" aria-expanded="false"><span class="color-icon" id="color-swatch"></span><span>Color</span></button>
+          <button id="anchor-part" type="button" class="ribbon-tool" aria-pressed="false"><svg><use href="#tool-anchor"/></svg><span>Anchor</span></button>
+        </div>
+        <span class="ribbon-caption">Edit</span>
+      </div>
+      <div class="ribbon-group" data-ribbon-tab="model"><div class="ribbon-items"><button id="union-parts" type="button" class="ribbon-tool" title="Combine selected parts"><span class="ribbon-glyph">▣</span><span>Union</span></button><button id="negate-parts" type="button" class="ribbon-tool" title="Make selected parts subtract from a union"><span class="ribbon-glyph">▤</span><span>Negate</span></button><button id="separate-parts" type="button" class="ribbon-tool" title="Separate a union into its parts"><span class="ribbon-glyph">◇</span><span>Separate</span></button></div><span class="ribbon-caption">Solid Modeling</span></div>
+      <div class="ribbon-group snap-group" data-ribbon-tab="model"><div class="ribbon-items snap-items"><button id="snap-to-parts" type="button" class="ribbon-tool snap-tool" aria-pressed="false" title="Snap scaled faces to nearby parts"><svg><use href="#tool-snap"/></svg><span>Snap Parts</span></button><label>Move<input id="move-snap" type="number" min="0" max="64" step="0.25" value="1" title="Move snap in studs; 0 disables snapping"></label><label>Scale<input id="scale-snap" type="number" min="0" max="64" step="0.25" value="1" title="Scale snap in studs; 0 disables snapping"></label><label>Rotate<input id="rotate-snap" type="number" min="0" max="180" step="1" value="15" title="Rotate snap in degrees; 0 disables snapping"></label></div><span class="ribbon-caption">Snap</span></div>
+      <div class="ribbon-group" data-ribbon-tab="avatar"><div class="ribbon-items"><button id="add-character" type="button" class="ribbon-tool"><svg><use href="#tool-part"/></svg><span>Character</span></button><button id="animation-editor-toggle" type="button" class="ribbon-tool" aria-expanded="false" aria-controls="animation-editor"><span class="ribbon-glyph">⌁</span><span>Animation</span></button></div><span class="ribbon-caption">Avatar</span></div>
+      <div class="ribbon-group" data-ribbon-tab="team"><div class="ribbon-items"><button id="team-session-open" type="button" class="ribbon-tool team-session-tool" title="Team Create settings"><span class="ribbon-glyph">◎</span><span>Settings</span></button></div><span class="ribbon-caption">Team Create</span></div>
+      <div class="ribbon-group test-group">
+        <div class="ribbon-items">
+          <button id="play-studio" type="button" class="ribbon-tool play-tool"><svg><use href="#tool-play"/></svg><span>Play</span></button>
+          <button id="stop-studio" type="button" class="ribbon-tool stop-tool" disabled><svg><use href="#tool-stop"/></svg><span>Stop</span></button>
+        </div>
+        <span class="ribbon-caption">Test</span>
+      </div>
+      <div class="ribbon-group ai-group"><div class="ribbon-items"><button id="ai-builder-toggle" type="button" class="ribbon-tool ai-tool" aria-pressed="false"><svg><use href="#tool-ai"/></svg><span>AI Builder</span></button></div><span class="ribbon-caption">Build</span></div>
+      <div class="ribbon-group view-group"><div class="ribbon-items"><button id="output-toggle" type="button" class="ribbon-tool" aria-pressed="false"><span class="ribbon-glyph">≡</span><span>Output</span></button></div><span class="ribbon-caption">View</span></div>
+    </div>
+
+    <div class="studio-body">
+      <div class="studio-center">
+        <div class="document-tabs"><span id="document-tab">Game.txt</span><span class="document-close" aria-hidden="true">×</span></div>
+        <div id="viewport" class="studio-viewport">
+          <canvas id="studio-canvas" tabindex="0" aria-label="3D game editor; drag empty space to select parts, Ctrl-click for multiple parts, hold right mouse button to look around"></canvas>
+          <div id="selection-box" class="selection-box" hidden></div>
+          <div id="device-preview-shell" class="device-preview-shell" hidden><div id="device-preview-screen" class="device-preview-screen"><div class="device-status-bar"><span>9:41</span><span>● ▰ ▰</span></div></div><div id="device-preview-home" class="device-preview-home"></div></div>
+          <div id="studio-gui-layer" class="lb-gui-layer"></div>
+          <section id="toolbox-panel" class="toolbox-panel" aria-label="Toolbox" hidden><div class="toolbox-head"><strong>Toolbox</strong><button id="toolbox-close" type="button" aria-label="Close Toolbox">×</button></div><div class="toolbox-browser-bar"><select id="toolbox-category" aria-label="Toolbox category"><option value="all">Models</option><option value="gear">Gear</option><option value="setup">Game Setup</option></select><div class="toolbox-search-wrap"><input id="toolbox-search" type="search" placeholder="Search" aria-label="Search toolbox" autocomplete="off" spellcheck="false"><span class="toolbox-search-icon" aria-hidden="true"></span></div></div><div class="toolbox-publish"><button id="toolbox-publish-model" type="button">Publish Model</button><button id="toolbox-publish-tool" type="button">Publish Tool</button></div><div class="toolbox-results"><div class="toolbox-sort"><label for="toolbox-sort">Sort by</label><select id="toolbox-sort"><option value="default">Default</option><option value="name">Name</option><option value="newest">Newest</option></select></div><div class="toolbox-grid"></div><p class="toolbox-empty" role="status" hidden>No models found</p></div><div class="toolbox-backgrounds" aria-label="Thumbnail background"><span>BG</span><button type="button" data-toolbox-bg="white" aria-label="White background" aria-pressed="true"></button><button type="button" data-toolbox-bg="transparent" aria-label="Transparent background" aria-pressed="false"></button><button type="button" data-toolbox-bg="black" aria-label="Black background" aria-pressed="false"></button></div><button id="toolbox-game-admin" type="button" class="toolbox-item"><span class="toolbox-item-icon">⚡</span><span>GameAdminStuff v1.0</span><small>Owner admin &amp; fun commands</small></button><button id="toolbox-rocketlauncher" type="button" class="toolbox-item"><span class="toolbox-item-icon"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAwFBMVEXaHR3hVFToHBzpHR2lHh7yWFjtCwulFBT3ZWWoGxtvAgK4Rkbwl5f/Z2c8AABZAAC/W1vIo6P6lJQAAAD//f31l5f8pqb/2Nj/6Oj3Jib2R0f3hoZwAACVAAD9xcVyAABxAAD4NTWZAADOAgL2AQH7FhapAgK1BATQAgL6dnYyAAByAgLQBAT9AADyAgL3Vlb8aWlQAQGSAACOAQGMAwOwAACsCgrFAADIAgLrGxv+uLhSAACUAACIBASxAACnJCTWrN0XAAAAQHRSTlPe36Ej1p9bmWpsnvHdFCZNtQ6gAP/2+/3/+/v7VTD8ETD4Di4y/VnxnPUScvgWjPb9J1iVrW/PTmnP/wlq0AvqBxoM7wAAAgdJREFUeNrtVkeS4zAMJKnoMJtIBVI52ZaD5BzG6f+/WsqurdqjIV2FO5pgo9EAoh0D9QA9QA/QBSDQzVN7gMVMs2zRFkCZIMtxmae0+0KmipDJsJVWHGy10pHJDrMGbUicaJbD3PIXcWz1BxwgQLbLWPm8PR1LmYPbuFLXjLkW8rORzIfrQMfy7xZZ0Lx2yhwspJv2LanDZxqR0sY5VIlpZbnMFUpElYvnPQOolE+v6tWYrgzh1ccNcBZi02MsxBOpAbJeoxN0mHIsdeeRn5QSUQuyBU7j/C5/72iZ1BAWSXKGjvMKNeSTZgASwS9DqB8csCR/vKORzgVHBthQjBd7K7q7cFGgFdSRUtKUr6YPwosEZXOgpQWDV/OV+IB4gfQU5In+WTexzZiDD7dpUaAKYqq7ivwZW9Iw5PPm4r5MCuJ/5sqPr9/qBY9DaXbvWOvzKedq9qGtB0tefof/khv2/S/OUfDxXlBmMiotfKe7XkWVWvM/s5r/OUCvfFub0DzRWmwmQ3LPHGGkNEZoAwbITLup/tg0fcq30N0YmHUoTVN78TYpdOhyjUdrYdmjd56PjuDtvDBUTx1s6ABJyybLGAwQbYb7q+Tes5PrAeUt7oNF1HCHZ8NpsDy3PjB8qR2foLg1QGOD++Wj04mzmyqdbqT0uO90ZEX3fdQNIL72l2oP0AO0jL/5+DzGaW/FhAAAAABJRU5ErkJggg==" alt=""></span><span>Rocket Launcher</span><small>Classic rockets and explosions</small></button><button id="toolbox-bananapeel" type="button" class="toolbox-item"><span class="toolbox-item-icon"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAwFBMVEUaEwRlYRsqJQ6YmCdZWBpnYyGcnDFiXx+bmSwlJAtIOA6jnS6tskPDvkEmJQ1TKgSBfSq7xkPg1yxJMQtOJwSEfSS52zXkzid+hzDAtz3CrybMskzk2inNykXS4kEAAADt5jHt5k3NyUPm2i6tpzTZ1UbX1jLSxy3681OWlS+3tTzY5jTj3EgBAAA6NxKNiC0CAQDGuTJIRRRoNQYBAQB5dicFAwAoJgxXVRpPJwQFBQL78SptaSSDeyahmzCyxzlf2TTvAAAAQHRSTlPl8xTxHpqvZ2Oo8Cn9/m2Xl/+kImLj//9Vq/8KaIf/AP7//v/+/v7+//v9//90+/4v/fj/TP2R+Pr3sP/6//36EroIZAAAArhJREFUeNrd11l7ojAUBmDCjmj3ZfZCVlmUpSjWWv3//2pOgu2086itYS5mJvfn5UtOSMC46zmMvxUwr04v+wCTh/v7gdkDmBsgXPUAGgmc9lmDPwI8mD2AuTG4fyh7ABOIgLweQNmi5Gbjm/oAsjY3GXdNXaBZWBueZeeftBPUiQR+vB9hHzBNUgCyoa37NrZFuhFZxlxtYGadywjU1gSMVTJkAGBfF0DJEEMEbtl6QICS9JxlUbbx9IDlokgxABFPbF2AYhbBwI4WMK8Lms4SANjhCIeApLa4jHCmBUxnCU0s8W6EfcBEAmklE+SppwtgTgAglaMJpFtAnGkDqo85drWApy0Q59gytYD1S4JCCygkILtA8KE+HlgDALgCROLpAKsZxTkXEqA6wKAYDl8ARwugKc4F6QkwtQYUmce/TB0Qx3CkiHR1PGDA6zxieR4pAGnczgu5EWWAiHCNNVi2K1p1M4AIxwOlUcsAeSynEJERPTv2K619olgCKkFEWLr3ljV2B0B0pOpjQog6mvE+wdh9IBZqAVS9Eghhe4RdgGmsqOxAHI8KcXuriMeIubb9IeDSqafrCurHMXOM6VMlBGzox8eIJNb38Ot7gO0tVi3q6mNXboh29qWqBAGBw8JawUHA9tCibo0Cq/ruJGuW0JJKqAycU+T7b6byW4KTYFojqB+Px/Ho+RRoltNrKlQ31MYUluuHOwHb8z+r9LL+9aUKBLLgohGCd20h/GL7EfkLaAJEIXpXHbP0+k3bymYSBEa9QNYa5iPkhXHxLXwFlNB7oYqhOscJCnZ9KQMz7xgYMKmL8BmYwN5jauby4TOnOXQhl2VzEgSDGsFabAFY6CrvouO1c/LB/62y3E6hMRY0h8dD9NT1zLujhgScgsLWZQy7vn137JBA6DiO5/th+F/9uf5LwE909PehwuTO0AAAAABJRU5ErkJggg==" alt=""></span><span>Banana Peel</span><small>Drop a slippery peel</small></button><button id="toolbox-boombox" type="button" class="toolbox-item"><span class="toolbox-item-icon"><img src="./assets/classic-tools/Boombox.png" alt=""></span><span>Boombox</span><small>Play an uploaded sound</small></button><button id="toolbox-sword" type="button" class="toolbox-item"><span class="toolbox-item-icon"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAwFBMVEWin56hnZWuqJnh39lZU05mY2JYV1aikHasqJkrIh/Y2tVoaGXTyKnNy8cyMTFDOzOQblbPxrnIxbDT0tNQQzmRhH+8xcW+xMk/QD9EPTxCPkWBenKBfYGijHychH+2ttq22ra/wK2/wMLDvavDuqjAup3GvKHQuef//6oAAAAOCwsYFRElGhTY2ubx6MrSyK7GuJQrJiMrIxn+//84NDCyqJTl2LOSemXa0rTGytWppJXDuqnSxJrn5+elmom7spZgZzr0AAAAQHRSTlMhXeT36l2h+p3lGBDgWq/0/1mWhfwyHejOuuxHQVCMBwf/tCtwg8cLAwD///7+//v99/0H7/f///7/Lfj+EPr62WrTgQAAAwJJREFUeNqdl9eCqyAQQAFRjJq65fZeEQSscWPK///VRU3upifAQx6M5wzIOIOAWo58hqJGBhTYCqYbVUsErQU5Ukslv9kLpqVSy0paC6Yl2SgpG1tBiFQ7EAJ2gnBQkKUq1/oZWgnclPOMlMhvYQuBm7GM80fUo+YCt2AsyziG1E7gpowxnuIdaCoABeecsTGkdgJ33MZnqUvtBG7BW0HhUjsBKFgryLzcTgBGOnrGGF5QK0H4jmue/99AUwEYZVqg+YDaCbys28ACUitB4HUJdMLfK8g7Xsc/uR8YJDDbTyAzQc/HbD8BzguC4Wx4Of4Z/lAQDB1U+if3PBcdz3BObwimZS0FOl4V8Pr5vz273IOLQ0citEEA7OfKH8y7+N75x3W4hGgtSj2LTV/u+gGzNjzDK3pbQB9QqadQC6eOfsHFl05a4jSO4+LSdh1eXwEAwoVfaoWo5W8fwp9oI+ecvXfpXYJt2mmFFI4jRK2IUuQRe5fT5cI/Cx81ehZCySXBE39FTQX67YdkI5QS1Rz7X6mFgIJxRqQQkwmB1EawGPCsFGI+qZZWggBzPheCTISIfAvByuMMO4JwHIlKLYwFucfjsXQIb6dRLX1jgZfFWePMNZ/ipYgiYCjQ7z9fi/lAV3H8TKqqhmYCWPB43vFtD/ikRD0LTQQfNI81H3P2qEMHqKrkwkDwVLQPUPO7HvBUXkuF0zI9YHGq9nhKP8sqCu8VgJYkRFeA1xoO1pX8cacgGLXoONO/ez0AKjm7T5B7LO4G2+d1VZIK3iNoedYqjnsQXE8QBPktQcf3Mxh4h69GRGQth7cE7iDejuMeFjiVlGv/hsDlu/jMO6phQSPLRt4QuOml+LrjIFSvG3hV8DGNtxM404P/Qr9B6KoA7K3/bA0GEF7rjeErP8rNzr79Nj3gnWBkePjtbg8fnGRrGBifvrue6uiBrfhOMEycJEletGEUUgvBsMWTF+cNHll8AAGdpj2fJL55fC0APf+SOFY8feW/232Dgp53kjeWH8H/APFQcfngjV8EAAAAAElFTkSuQmCC" alt=""></span><span>LinkedSword</span><small>Add to StarterPack</small></button><button id="toolbox-timebomb" type="button" class="toolbox-item"><span class="toolbox-item-icon"><img src="./assets/classic-tools/Bomb.png" alt=""></span><span>Timebomb</span><small>Plant a ticking bomb</small></button><button id="toolbox-slingshot" type="button" class="toolbox-item"><span class="toolbox-item-icon"><img src="./assets/classic-tools/Slingshot.png" alt=""></span><span>Slingshot</span><small>Fire a stone</small></button><button id="toolbox-trowel" type="button" class="toolbox-item"><span class="toolbox-item-icon"><img src="./assets/classic-tools/Wall.png" alt=""></span><span>Trowel</span><small>Build a brick wall</small></button><button id="toolbox-item-giver" type="button" class="toolbox-item"><span class="toolbox-item-icon">🟢</span><span>Item Giver</span><small>Touch pad to receive a Tool</small></button><button id="toolbox-checkpoint" type="button" class="toolbox-item"><span class="toolbox-item-icon">◆</span><span>Checkpoint</span><small>Respawn here after falling</small></button><button id="toolbox-leaderstats" type="button" class="toolbox-item"><span class="toolbox-item-icon">▤</span><span>Leaderboard Setup</span><small>Add leaderstats and Points</small></button><button id="toolbox-team" type="button" class="toolbox-item"><span class="toolbox-item-icon">◈</span><span>Team</span><small>Add a team under Teams</small></button></section>
+          <iframe id="playtest-frame" title="LarpBlox game playtest" allowfullscreen hidden></iframe>
+          <div id="team-cursors" class="team-cursors" aria-hidden="true"></div>
+          <section id="script-editor" class="studio-code-editor" hidden>
+            <div class="studio-code-head"><strong id="script-editor-title">Script</strong><button id="script-editor-close" type="button" aria-label="Close script editor">×</button></div>
+            <div class="studio-code-options"><label>Coding system<select id="script-coding-mode"><option value="connectors">Blocks</option><option value="javascript">JavaScript</option><option value="lua">Lua</option><option value="luau">Luau</option></select></label><label id="script-snippet-row" hidden>Insert example<select id="script-snippet"><option value="">Choose an example…</option></select></label></div>
+            <div id="block-library-toolbar" class="block-library-toolbar" hidden><label>Add block example<select id="block-example"><option value="">Choose an example…</option></select></label><button id="blocks-export" type="button">Export .txt</button><button id="blocks-import" type="button">Import .txt</button><input id="blocks-import-file" type="file" accept=".txt,text/plain,application/json" hidden></div>
+            <textarea id="script-source" spellcheck="false" aria-label="Script source"></textarea>
+            <div id="connector-editor" class="connector-editor" hidden><div id="connector-list"></div><button id="connector-add" type="button">+ Add event stack</button></div>
+            <div id="script-api-footer" class="studio-code-footer"><code>game.on</code> · <code>game.onClick</code> · <code>game.setText</code> · <code>game.appendText</code> · <code>game.toggleVisible</code> · <code>game.setGui</code> · <code>game.createPart</code> · <code>game.setPart</code> · <code>game.tweenPart</code> · <code>game.teleportPlayer</code> · <code>game.setPlayerGravity/WalkSpeed/JumpPower</code> · <code>game.setEveryoneGravity/WalkSpeed/JumpPower</code> · <code>game.playAnimation</code> · <code>game.setValue</code> · <code>game.addValue</code> · <code>game.dataStore</code> · <code>game.followCharacter</code> · <code>game.log</code></div>
+            <div id="script-luau-footer" class="studio-code-footer" hidden><code>workspace:FindFirstChild()</code> · <code>workspace.Gravity</code> · <code>Players.LocalPlayer.Character.Humanoid.WalkSpeed/JumpPower</code> · <code>game.setEveryoneWalkSpeed/JumpPower()</code> · <code>Humanoid:MoveTo(Vector3)</code> · <code>Instance.new("Part")</code> · <code>Vector3.new()</code> · <code>Color3.fromRGB()</code> · <code>task.wait()</code> · <code>part.Touched:Connect()</code> · <code>DataStoreService:GetDataStore()</code></div>
+            <div id="script-lua-footer" class="studio-code-footer" hidden><code>Lua 5.3</code> · <code>print()</code> · <code>game.hint()</code> · <code>game.on()</code> · <code>game.createPart()</code> · Lua standard libraries</div>
+          </section>
+          <section id="animation-editor" class="animation-editor" hidden aria-label="Animation Editor">
+            <header class="animation-editor-head"><strong class="animation-editor-grip" title="Drag to move">⠿ &nbsp;Animation Editor</strong><nav class="animation-editor-docks" aria-label="Dock Animation Editor"><button type="button" data-animation-dock="top" title="Dock top">Top</button><button type="button" data-animation-dock="bottom" title="Dock bottom">Bottom</button><button type="button" data-animation-dock="left" title="Dock left">Left</button><button type="button" data-animation-dock="right" title="Dock right">Right</button><button type="button" data-animation-dock="float" title="Float panel">Float</button></nav><button id="animation-editor-close" type="button" aria-label="Close Animation Editor">×</button></header>
+            <div class="animation-editor-controls">
+              <label>Humanoid<select id="animation-humanoid"></select></label>
+              <label>Part<select id="animation-part"><option>Head_01</option><option>Torso_00</option><option>Left Arm_02</option><option>Right Arm_03</option><option>Left Leg_04</option><option>Right Leg_05</option></select></label>
+              <label>Time<input id="animation-time" type="number" min="0" max="120" step="0.1" value="0"></label>
+              <label>Name<input id="animation-name" maxlength="60" value="Animation"></label>
+              <label>Duration<input id="animation-duration" type="number" min="0.1" max="120" step="0.1" value="1"></label>
+              <label class="animation-loop"><input id="animation-loop" type="checkbox" checked> Loop</label>
+            </div>
+            <form id="animation-load-form" class="animation-load-bar"><label for="animation-load-id">Load Animation</label><input id="animation-load-id" type="text" spellcheck="false" autocomplete="off" placeholder="lrpblxassetid://…" aria-label="Animation asset ID"><button id="animation-load-button" type="submit">Load</button></form>
+            <div class="animation-pose-grid">
+              <strong>Move</strong><label>X<input id="animation-px" type="number" step="0.1" value="0"></label><label>Y<input id="animation-py" type="number" step="0.1" value="0"></label><label>Z<input id="animation-pz" type="number" step="0.1" value="0"></label>
+              <strong>Rotate</strong><label>X<input id="animation-rx" type="number" step="1" value="0"></label><label>Y<input id="animation-ry" type="number" step="1" value="0"></label><label>Z<input id="animation-rz" type="number" step="1" value="0"></label>
+            </div>
+            <div class="animation-editor-actions"><button id="animation-keyframe-add" type="button">Set Keyframe</button><button id="animation-preview" type="button">Preview</button><button id="animation-stop" type="button" disabled>Stop</button><button id="animation-save" type="button">Save Animation</button><button id="animation-create-new" type="button">Create New</button></div>
+            <div id="animation-timeline" class="animation-timeline" aria-label="Keyframes"></div>
+            <output id="animation-editor-status" aria-live="polite"></output>
+          </section>
+          <section id="ai-builder-panel" class="ai-builder-panel" hidden><div class="studio-code-head"><strong>AI Builder</strong><button id="ai-builder-close" type="button" aria-label="Close AI Builder">×</button></div><form id="ai-builder-form"><div id="ai-builder-target" class="ai-builder-target"></div><textarea id="ai-builder-prompt" maxlength="3000" placeholder="Ask for a build, change, UI, or script…" aria-label="Describe what to build"></textarea><button id="ai-builder-generate" type="submit">Build live</button></form><div id="ai-builder-progress" class="ai-builder-progress" aria-live="polite"></div><div id="ai-builder-answer" class="ai-builder-answer" aria-live="polite"></div></section>
+          <div id="terrain-panel" class="terrain-panel" hidden>
+            <div class="terrain-panel-top"><strong>Terrain</strong><button id="terrain-close" type="button" aria-label="Close terrain editor">×</button></div>
+            <div class="terrain-modes" role="group" aria-label="Terrain brush mode">
+              <button type="button" data-terrain-mode="add" class="active" aria-pressed="true">Add</button>
+              <button type="button" data-terrain-mode="subtract" aria-pressed="false">Remove</button>
+              <button type="button" data-terrain-mode="paint" aria-pressed="false">Paint</button>
+            </div>
+            <label class="terrain-field">Material<select id="terrain-material">
+              <option value="grass">Grass</option><option value="ground">Ground</option><option value="rock">Rock</option><option value="sand">Sand</option>
+              <option value="slate">Slate</option><option value="concrete">Concrete</option><option value="brick">Brick</option><option value="woodplanks">Wood Planks</option>
+              <option value="glacier">Glacier</option><option value="snow">Snow</option><option value="sandstone">Sandstone</option><option value="mud">Mud</option>
+              <option value="basalt">Basalt</option><option value="crackedlava">Cracked Lava</option><option value="asphalt">Asphalt</option><option value="cobblestone">Cobblestone</option>
+              <option value="ice">Ice</option><option value="leafygrass">Leafy Grass</option><option value="salt">Salt</option><option value="limestone">Limestone</option>
+              <option value="pavement">Pavement</option><option value="water">Water</option>
+            </select></label>
+            <label class="terrain-field">Brush size <output id="terrain-size-value">1</output><input id="terrain-size" type="range" min="1" max="5" value="1"></label>
+            <div class="terrain-history"><button id="terrain-undo" type="button" disabled>↶ Undo</button><button id="terrain-redo" type="button" disabled>↷ Redo</button></div>
+          </div>
+        </div>
+        <div id="ui-preview-panel" class="ui-preview-panel" hidden>
+          <button id="ui-position-mode" type="button" aria-pressed="false">Position UI</button>
+          <label>Device<select id="ui-device-select"></select></label>
+          <span id="ui-device-size"></span>
+          <button id="ui-preview-close" type="button" aria-label="Close UI preview">×</button>
+        </div>
+        <section id="studio-output" class="studio-output" aria-label="Output" hidden><div class="studio-output-head"><strong>Output</strong><button id="output-clear" type="button">Clear</button><button id="output-close" type="button" aria-label="Close Output">×</button></div><div id="output-lines" class="output-lines" role="log" aria-live="polite"></div></section>
+      </div>
+      <aside class="studio-side">
+        <section class="side-panel explorer-panel" aria-label="Explorer">
+          <h2>Explorer</h2>
+          <input id="explorer-search" class="explorer-search" type="search" placeholder="Filter instances" aria-label="Filter Explorer instances">
+          <div class="workspace-row" id="workspace-row" data-parent-id="workspace"><span class="workspace-label"><span class="tree-toggle">▾</span><img class="explorer-icon" src="./assets/studio-explorer-icons/Workspace.png" alt="" draggable="false"><span>Workspace</span></span><button class="explorer-add" type="button" data-insert-parent="workspace" aria-label="Insert into Workspace" title="Insert into Workspace">+</button></div>
+          <div id="explorer-parts" class="explorer-parts"></div>
+          <div id="insert-menu" class="insert-menu" hidden></div>
+        </section>
+        <section class="side-panel properties-panel" aria-label="Properties">
+          <h2>Properties</h2>
+          <div id="properties-empty" class="properties-empty">Select an instance</div>
+          <button id="delete-baseplate" class="delete-baseplate" type="button" hidden>Delete Baseplate</button>
+          <div id="model-properties" hidden><label class="property-row"><span>Name</span><input id="model-name" type="text" maxlength="60"></label><div id="tool-giver-properties" hidden><div class="property-group">Item Giver</div><label class="property-row"><span>Max gives</span><input id="tool-giver-max" type="text" inputmode="numeric" value="inf" title="-1 or inf for unlimited"></label><label class="property-row"><span>Regen (seconds)</span><input id="tool-giver-regen" type="number" min="0" max="3600" step="0.1" value="5"></label></div><label id="character-anchor-row" class="property-row" hidden><span>Anchored</span><input id="character-anchor" type="checkbox"></label><div class="property-group">Scale model (studs)</div><label class="property-row"><span>Size X</span><input id="model-size-x" type="number" min="1" max="2000" step="1"></label><label class="property-row"><span>Size Y</span><input id="model-size-y" type="number" min="1" max="2000" step="1"></label><label class="property-row"><span>Size Z</span><input id="model-size-z" type="number" min="1" max="2000" step="1"></label><div class="model-actions"><button id="model-ungroup" type="button">Ungroup <kbd>Ctrl+U</kbd></button></div></div>
+          <div id="character-properties" hidden></div>
+          <div id="constraint-properties" hidden></div>
+          <div id="part-properties" hidden>
+            <label class="property-row"><span>Name</span><input id="prop-name" type="text" maxlength="60"></label>
+            <div id="mesh-model-row" class="mesh-model-row" hidden><div class="property-group">Mesh</div><div class="mesh-model-tools"><button id="mesh-model-upload" type="button">Choose GLB model…</button><button id="mesh-model-clear" type="button">Clear</button></div><div id="mesh-model-name" class="mesh-model-name"></div></div>
+            <div class="property-group">Transform</div>
+            <label class="property-row"><span>Position X</span><input id="prop-x" type="number" step="1"></label>
+            <label class="property-row"><span>Position Y</span><input id="prop-y" type="number" step="1"></label>
+            <label class="property-row"><span>Position Z</span><input id="prop-z" type="number" step="1"></label>
+            <label class="property-row"><span>Size X</span><input id="prop-sx" type="number" step="1"></label>
+            <label class="property-row"><span>Size Y</span><input id="prop-sy" type="number" step="1"></label>
+            <label class="property-row"><span>Size Z</span><input id="prop-sz" type="number" step="1"></label>
+            <label class="property-row"><span>Rotation X</span><input id="prop-rx" type="number" step="1"></label>
+            <label class="property-row"><span>Rotation Y</span><input id="prop-ry" type="number" step="1"></label>
+            <label class="property-row"><span>Rotation Z</span><input id="prop-rz" type="number" step="1"></label>
+            <div class="property-group">Appearance</div>
+            <label class="property-row"><span>Face</span><select id="prop-insert-face"><option>Front</option><option>Back</option><option>Left</option><option>Right</option><option>Top</option><option>Bottom</option></select></label>
+            <label class="property-row"><span>Surface</span><select id="prop-surface"><option>None</option><option>Smooth</option><option>Studs</option><option>Inlet</option><option>Weld</option></select></label>
+            <div class="property-row"><span></span><button id="surface-all" type="button" class="property-small-button">Apply surface to all faces</button></div>
+            <div class="property-row"><span>Color</span><button id="prop-color" type="button" class="property-color-button" aria-label="Part Color" aria-haspopup="dialog" aria-expanded="false"><span id="prop-color-swatch" class="property-color-swatch"></span><span>Choose color</span></button></div>
+            <label class="property-row"><span>HEX</span><input id="prop-color-hex" type="text" maxlength="7" placeholder="#RRGGBB" spellcheck="false" aria-label="Part color HEX"></label>
+            <label class="property-row"><span>Material</span><select id="prop-material"><option>None</option><option>Plastic</option><option>SmoothPlastic</option><option>Wood</option><option>WoodPlanks</option><option>Brick</option><option>Concrete</option><option>Metal</option><option>DiamondPlate</option><option>CorrodedMetal</option><option>Grass</option><option>Sand</option><option>Slate</option><option>Cobblestone</option><option>Pebble</option><option>Granite</option><option>Marble</option><option>Fabric</option><option>Ice</option><option>Aluminum</option><option>Neon</option></select></label>
+            <div class="property-group">Physics</div>
+            <label class="property-row"><span>CanCollide</span><input id="prop-can-collide" type="checkbox"></label>
+            <label class="property-row"><span>Anchored</span><input id="prop-anchor" type="checkbox"></label>
+            <label class="property-row"><span>Transparency</span><input id="prop-transparency" type="number" min="0" max="1" step="0.05"></label>
+            <div id="seat-properties" hidden><div class="property-group">Seat</div><label class="property-row"><span>Disabled</span><input id="prop-seat-disabled" type="checkbox"></label>
+              <div id="vehicle-seat-properties" hidden><label class="property-row"><span>MaxSpeed</span><input id="prop-seat-maxSpeed" type="number" min="0" max="250" step="1"></label><label class="property-row"><span>Torque</span><input id="prop-seat-torque" type="number" min="0" max="10000" step="1"></label><label class="property-row"><span>TurnSpeed</span><input id="prop-seat-turnSpeed" type="number" min="0" max="20" step="0.1"></label></div>
+            </div>
+          </div>
+          <div id="decal-properties" hidden>
+            <label class="property-row"><span>Name</span><input id="decal-name" type="text" maxlength="60"></label>
+            <label class="property-row"><span>Face</span><select id="decal-face"><option>Front</option><option>Back</option><option>Left</option><option>Right</option><option>Top</option><option>Bottom</option></select></label>
+            <label class="property-row"><span>Texture</span><input id="decal-texture" type="text" maxlength="80" spellcheck="false" placeholder="lrpblxassetid://…"></label>
+            <div class="decal-upload-row"><button id="decal-upload-button" type="button">Choose image…</button></div>
+          </div>
+          <div id="texture-properties" hidden>
+            <label class="property-row"><span>Name</span><input id="texture-name" type="text" maxlength="60"></label>
+            <label class="property-row"><span>Face</span><select id="texture-face"><option>Front</option><option>Back</option><option>Left</option><option>Right</option><option>Top</option><option>Bottom</option></select></label>
+            <label class="property-row"><span>Texture</span><input id="texture-image" type="text" maxlength="80" spellcheck="false" placeholder="lrpblxassetid://…"></label>
+            <div class="decal-upload-row"><button id="texture-upload-button" type="button">Choose image…</button></div>
+            <label class="property-row"><span>Stud size X</span><input id="texture-stud-x" type="number" min="0.1" max="512" step="0.1"></label>
+            <label class="property-row"><span>Stud size Y</span><input id="texture-stud-y" type="number" min="0.1" max="512" step="0.1"></label>
+          </div>
+          <div id="instance-properties" hidden>
+            <label class="property-row"><span>Name</span><input id="instance-name" type="text" maxlength="60"></label>
+            <div id="instance-add-script-row" class="instance-script-row" hidden><button id="gui-add-local-script" type="button">+ LocalScript</button><button id="gui-add-script" type="button">+ Script</button></div>
+            <div id="instance-tool-row" hidden><label id="timebomb-damage-row" class="property-row" hidden><span>Explosion Damage</span><input id="timebomb-damage" type="number" min="0" max="1000000" step="1" value="100"></label><label class="property-row"><span>Show Item Icon</span><input id="tool-show-item-icon" type="checkbox"></label><label class="property-row"><span>Image</span><input id="tool-image" type="text" placeholder="lrpblxassetid://…" spellcheck="false"></label><div class="instance-script-row"><button id="tool-image-upload" type="button">Choose image…</button><button id="tool-grip-open" type="button">Edit Grip</button></div></div>
+            <label id="instance-click-distance-row" class="property-row" hidden><span>Click distance</span><input id="instance-click-distance" type="number" min="1" max="256" step="1"></label>
+            <label id="instance-animation-id-row" class="property-row" hidden><span>AnimationId</span><input id="instance-animation-id" type="text" placeholder="lrpblxassetid://…"></label>
+            <div id="instance-team-properties" hidden><div class="property-group">Team</div><label class="property-row"><span>Team Color</span><input id="instance-team-color" type="color"></label><label class="property-row"><span>Auto Assign</span><input id="instance-team-auto" type="checkbox"></label></div>
+            <div id="instance-light-properties" hidden>
+              <div class="property-group">Light</div>
+              <label class="property-row"><span>Color</span><input id="light-color" type="color"></label>
+              <label class="property-row"><span>Brightness</span><input id="light-brightness" type="number" min="0" max="100" step="0.1"></label>
+              <label class="property-row"><span>Range</span><input id="light-range" type="number" min="0" max="60" step="0.5"></label>
+              <label class="property-row"><span>Shadows</span><input id="light-shadows" type="checkbox"></label>
+              <label id="light-angle-row" class="property-row" hidden><span>Angle</span><input id="light-angle" type="number" min="0" max="180" step="1"></label>
+              <label id="light-face-row" class="property-row" hidden><span>Face</span><select id="light-face"><option>Front</option><option>Back</option><option>Left</option><option>Right</option><option>Top</option><option>Bottom</option></select></label>
+            </div>
+            <div id="instance-effect-properties" hidden>
+              <div id="fire-properties" hidden>
+                <div class="property-group">Fire</div>
+                <label class="property-row"><span>Color</span><input id="fire-color" type="color"></label>
+                <label class="property-row"><span>SecondaryColor</span><input id="fire-secondaryColor" type="color"></label>
+                <label class="property-row"><span>Size</span><input id="fire-size" type="number" min="2" max="30" step="0.1"></label>
+                <label class="property-row"><span>Heat</span><input id="fire-heat" type="number" min="-25" max="25" step="0.1"></label>
+                <label class="property-row"><span>TimeScale</span><input id="fire-timeScale" type="number" min="0" max="1" step="0.05"></label>
+              </div>
+              <div id="smoke-properties" hidden>
+                <div class="property-group">Smoke</div>
+                <label class="property-row"><span>Color</span><input id="smoke-color" type="color"></label>
+                <label class="property-row"><span>Opacity</span><input id="smoke-opacity" type="number" min="0" max="1" step="0.05"></label>
+                <label class="property-row"><span>RiseVelocity</span><input id="smoke-riseVelocity" type="number" min="-50" max="50" step="0.1"></label>
+                <label class="property-row"><span>Size</span><input id="smoke-size" type="number" min="0" max="50" step="0.1"></label>
+                <label class="property-row"><span>TimeScale</span><input id="smoke-timeScale" type="number" min="0" max="1" step="0.05"></label>
+              </div>
+              <div id="particle-emitter-properties" hidden>
+                <div class="property-group">ParticleEmitter</div>
+                <label class="property-row"><span>Color</span><input id="emitter-color" type="color"></label>
+                <label class="property-row"><span>Texture</span><input id="emitter-texture" type="text" placeholder="lrpblxassetid://…" spellcheck="false"></label>
+                <label class="property-row"><span>Rate</span><input id="emitter-rate" type="number" min="0" max="1000" step="1"></label>
+                <label class="property-row"><span>Lifetime Min</span><input id="emitter-lifetimeMin" type="number" min="0" max="30" step="0.1"></label>
+                <label class="property-row"><span>Lifetime Max</span><input id="emitter-lifetimeMax" type="number" min="0" max="30" step="0.1"></label>
+                <label class="property-row"><span>Speed Min</span><input id="emitter-speedMin" type="number" min="-100" max="100" step="0.1"></label>
+                <label class="property-row"><span>Speed Max</span><input id="emitter-speedMax" type="number" min="-100" max="100" step="0.1"></label>
+                <label class="property-row"><span>EmissionDirection</span><select id="emitter-emissionDirection"><option>Front</option><option>Back</option><option>Left</option><option>Right</option><option>Top</option><option>Bottom</option></select></label>
+                <label class="property-row"><span>SpreadAngle X</span><input id="emitter-spreadX" type="number" min="0" max="180" step="1"></label>
+                <label class="property-row"><span>SpreadAngle Y</span><input id="emitter-spreadY" type="number" min="0" max="180" step="1"></label>
+                <label class="property-row"><span>Acceleration X</span><input id="emitter-accelX" type="number" min="-100" max="100" step="0.1"></label>
+                <label class="property-row"><span>Acceleration Y</span><input id="emitter-accelY" type="number" min="-100" max="100" step="0.1"></label>
+                <label class="property-row"><span>Acceleration Z</span><input id="emitter-accelZ" type="number" min="-100" max="100" step="0.1"></label>
+                <label class="property-row"><span>LightEmission</span><input id="emitter-lightEmission" type="number" min="0" max="1" step="0.05"></label>
+                <label class="property-row"><span>LightInfluence</span><input id="emitter-lightInfluence" type="number" min="0" max="1" step="0.05"></label>
+                <label class="property-row"><span>Brightness</span><input id="emitter-brightness" type="number" min="0" max="10" step="0.1"></label>
+                <label class="property-row"><span>Drag</span><input id="emitter-drag" type="number" min="0" max="100" step="0.1"></label>
+                <label class="property-row"><span>LockedToPart</span><input id="emitter-lockedToPart" type="checkbox"></label>
+                <label class="property-row"><span>Rotation Min</span><input id="emitter-rotationMin" type="number" min="-3600" max="3600" step="1"></label>
+                <label class="property-row"><span>Rotation Max</span><input id="emitter-rotationMax" type="number" min="-3600" max="3600" step="1"></label>
+                <label class="property-row"><span>RotSpeed Min</span><input id="emitter-rotSpeedMin" type="number" min="-3600" max="3600" step="1"></label>
+                <label class="property-row"><span>RotSpeed Max</span><input id="emitter-rotSpeedMax" type="number" min="-3600" max="3600" step="1"></label>
+                <label class="property-row"><span>Size Start</span><input id="emitter-sizeStart" type="number" min="0" max="100" step="0.1"></label>
+                <label class="property-row"><span>Size End</span><input id="emitter-sizeEnd" type="number" min="0" max="100" step="0.1"></label>
+                <label class="property-row"><span>Transparency Start</span><input id="emitter-transparencyStart" type="number" min="0" max="1" step="0.05"></label>
+                <label class="property-row"><span>Transparency End</span><input id="emitter-transparencyEnd" type="number" min="0" max="1" step="0.05"></label>
+                <label class="property-row"><span>TimeScale</span><input id="emitter-timeScale" type="number" min="0" max="1" step="0.05"></label>
+                <div class="property-group">Shape and Flipbook</div>
+                <label class="property-row"><span>Orientation</span><select id="emitter-orientation"><option>FacingCamera</option><option>FacingCameraWorldUp</option><option>VelocityParallel</option><option>VelocityPerpendicular</option></select></label>
+                <label class="property-row"><span>Shape</span><select id="emitter-shape"><option>Box</option><option>Sphere</option><option>Cylinder</option><option>Disc</option></select></label>
+                <label class="property-row"><span>ShapeStyle</span><select id="emitter-shapeStyle"><option>Volume</option><option>Surface</option></select></label>
+                <label class="property-row"><span>ShapeInOut</span><select id="emitter-shapeInOut"><option>Outward</option><option>Inward</option><option>InAndOut</option></select></label>
+                <label class="property-row"><span>ShapePartial</span><input id="emitter-shapePartial" type="number" min="0" max="1" step="0.05"></label>
+                <label class="property-row"><span>Squash Start</span><input id="emitter-squashStart" type="number" min="-100" max="100" step="0.1"></label>
+                <label class="property-row"><span>Squash End</span><input id="emitter-squashEnd" type="number" min="-100" max="100" step="0.1"></label>
+                <label class="property-row"><span>VelocityInheritance</span><input id="emitter-velocityInheritance" type="number" min="0" max="1" step="0.05"></label>
+                <label class="property-row"><span>ZOffset</span><input id="emitter-zOffset" type="number" min="-10" max="10" step="0.1"></label>
+                <label class="property-row"><span>WindAffectsDrag</span><input id="emitter-windAffectsDrag" type="checkbox"></label>
+                <label class="property-row"><span>FlipbookLayout</span><select id="emitter-flipbookLayout"><option>None</option><option>Grid2x2</option><option>Grid4x4</option><option>Grid8x8</option></select></label>
+                <label class="property-row"><span>FlipbookMode</span><select id="emitter-flipbookMode"><option>Loop</option><option>OneShot</option><option>PingPong</option><option>Random</option></select></label>
+                <label class="property-row"><span>FlipbookFramerate Min</span><input id="emitter-flipbookFramerateMin" type="number" min="0" max="30" step="1"></label>
+                <label class="property-row"><span>FlipbookFramerate Max</span><input id="emitter-flipbookFramerateMax" type="number" min="0" max="30" step="1"></label>
+                <label class="property-row"><span>FlipbookSizeX</span><input id="emitter-flipbookSizeX" type="number" min="1" max="8" step="1"></label>
+                <label class="property-row"><span>FlipbookSizeY</span><input id="emitter-flipbookSizeY" type="number" min="1" max="8" step="1"></label>
+                <label class="property-row"><span>FlipbookBlendFrames</span><input id="emitter-flipbookBlendFrames" type="checkbox"></label>
+                <label class="property-row"><span>FlipbookStartRandom</span><input id="emitter-flipbookStartRandom" type="checkbox"></label>
+              </div>
+            </div>
+            <div id="instance-attachment-properties" hidden>
+              <div class="property-group">Attachment</div>
+              <label class="property-row"><span>Position X</span><input id="attachment-x" type="number" min="-2000" max="2000" step="0.1"></label>
+              <label class="property-row"><span>Position Y</span><input id="attachment-y" type="number" min="-2000" max="2000" step="0.1"></label>
+              <label class="property-row"><span>Position Z</span><input id="attachment-z" type="number" min="-2000" max="2000" step="0.1"></label>
+              <label class="property-row"><span>Orientation X</span><input id="attachment-rx" type="number" min="-360" max="360" step="1"></label>
+              <label class="property-row"><span>Orientation Y</span><input id="attachment-ry" type="number" min="-360" max="360" step="1"></label>
+              <label class="property-row"><span>Orientation Z</span><input id="attachment-rz" type="number" min="-360" max="360" step="1"></label>
+            </div>
+            <div id="instance-value-properties" hidden>
+              <label class="property-row"><span>Value</span><input id="instance-value" type="text" maxlength="1000"></label>
+            </div>
+            <div id="instance-enabled-row" class="property-row" hidden><span>Enabled</span><input id="instance-enabled" type="checkbox"></div>
+            <div id="surface-gui-properties" hidden>
+              <div class="property-group">SurfaceGui</div>
+              <label class="property-row"><span>Face</span><select id="surface-gui-face"><option>Front</option><option>Back</option><option>Left</option><option>Right</option><option>Top</option><option>Bottom</option></select></label>
+              <label class="property-row"><span>AlwaysOnTop</span><input id="surface-gui-always-on-top" type="checkbox"></label>
+              <label class="property-row"><span>SizingMode</span><select id="surface-gui-sizing-mode"><option>PixelsPerStud</option><option>FixedSize</option></select></label>
+              <label class="property-row"><span>PixelsPerStud</span><input id="surface-gui-pixels-per-stud" type="number" min="1" max="500" step="1"></label>
+              <label id="surface-gui-canvas-width-row" class="property-row"><span>Canvas Width</span><input id="surface-gui-canvas-width" type="number" min="1" max="4000" step="1"></label>
+              <label id="surface-gui-canvas-height-row" class="property-row"><span>Canvas Height</span><input id="surface-gui-canvas-height" type="number" min="1" max="4000" step="1"></label>
+            </div>
+            <div id="instance-visible-row" class="property-row" hidden><span>Visible</span><input id="instance-visible" type="checkbox"></div>
+              <label id="instance-text-row" class="property-row" hidden><span>Text</span><input id="instance-text" type="text" maxlength="1000"></label>
+            <label id="instance-placeholder-row" class="property-row" hidden><span>Placeholder</span><input id="instance-placeholderText" type="text" maxlength="200"></label>
+            <div id="instance-layout" hidden>
+              <div class="property-group">Layout (pixels)</div>
+              <label class="property-row"><span>Position X</span><input id="instance-x" type="number" min="0" max="2000" step="1"></label>
+              <label class="property-row"><span>Position Y</span><input id="instance-y" type="number" min="0" max="2000" step="1"></label>
+              <label class="property-row"><span>Width</span><input id="instance-width" type="number" min="1" max="2000" step="1"></label>
+              <label class="property-row"><span>Height</span><input id="instance-height" type="number" min="1" max="2000" step="1"></label>
+              <label class="property-row"><span>Rotation</span><input id="instance-rotation" type="number" min="-360" max="360" step="1"></label>
+              <label class="property-row"><span>ZIndex</span><input id="instance-zIndex" type="number" min="0" max="10" step="1"></label>
+              <div class="property-group">Appearance</div>
+              <label class="property-row"><span>Background</span><input id="instance-backgroundColor" type="color"></label>
+              <label class="property-row"><span>Transparency</span><input id="instance-backgroundTransparency" type="number" min="0" max="1" step="0.1"></label>
+              <label class="property-row"><span>Outline</span><input id="instance-outlineWidth" type="number" min="0" max="20" step="1"></label>
+              <label class="property-row"><span>Outline color</span><input id="instance-outlineColor" type="color"></label>
+              <div id="instance-text-style" hidden>
+                <label class="property-row"><span>Text color</span><input id="instance-textColor" type="color"></label>
+                <label class="property-row"><span>Text size</span><input id="instance-textSize" type="number" min="6" max="96" step="1"></label>
+                <label class="property-row"><span>Font</span><select id="instance-font"><option>Arial</option><option>Source Sans Pro</option><option>Georgia</option><option>Courier New</option><option>Trebuchet MS</option><option>Verdana</option></select></label>
+                <label class="property-row"><span>Text X Alignment</span><select id="instance-textXAlignment"><option>Left</option><option>Center</option><option>Right</option></select></label>
+                <label class="property-row"><span>Text Y Alignment</span><select id="instance-textYAlignment"><option>Top</option><option>Center</option><option>Bottom</option></select></label>
+                <label class="property-row"><span>Text Wrapped</span><input id="instance-textWrapped" type="checkbox"></label>
+                <label class="property-row"><span>Text Scaled</span><input id="instance-textScaled" type="checkbox"></label>
+                <label id="instance-clear-text-row" class="property-row"><span>Clear on Focus</span><input id="instance-clearTextOnFocus" type="checkbox"></label>
+              </div>
+              <label id="instance-image-row" class="property-row" hidden><span>Image</span><input id="instance-image" type="text" placeholder="lrpblxassetid://…"></label>
+              <div id="instance-image-upload-row" class="instance-script-row" hidden><button id="instance-image-upload" type="button">Choose image…</button></div>
+              <div id="instance-image-style" hidden>
+                <label class="property-row"><span>Image Transparency</span><input id="instance-imageTransparency" type="number" min="0" max="1" step="0.05"></label>
+                <label class="property-row"><span>Image Scale Type</span><select id="instance-imageScaleType"><option>Stretch</option><option>Fit</option><option>Crop</option><option>Tile</option></select></label>
+              </div>
+              <div id="instance-scroll-style" hidden>
+                <div class="property-group">Canvas (pixels)</div>
+                <label class="property-row"><span>Canvas Width</span><input id="instance-canvasWidth" type="number" min="1" max="4000" step="1"></label>
+                <label class="property-row"><span>Canvas Height</span><input id="instance-canvasHeight" type="number" min="1" max="4000" step="1"></label>
+              </div>
+            </div>
+            <div id="instance-script-row" class="instance-script-row" hidden><button id="open-script-editor" type="button">Open Script Editor</button></div>
+            <div id="instance-sound-row" hidden>
+              <label class="property-row"><span>Sound ID</span><input id="instance-soundId" type="text" placeholder="lrpblxassetid://…" spellcheck="false"></label>
+              <div class="instance-script-row"><button id="instance-sound-upload" type="button">Choose audio…</button><button id="instance-sound-preview" type="button">Preview</button><button id="instance-sound-stop" type="button">Stop</button></div>
+              <label class="property-row"><span>Volume</span><input id="instance-sound-volume" type="number" min="0" max="1" step="0.05"></label>
+              <label class="property-row"><span>Max distance</span><input id="instance-sound-distance" type="number" min="5" max="1000" step="1"></label>
+              <label class="property-row"><span>Looped</span><input id="instance-sound-looped" type="checkbox"></label>
+              <label class="property-row"><span>Play on start</span><input id="instance-sound-playing" type="checkbox"></label>
+            </div>
+          </div>
+          <div id="starterplayer-properties" hidden>
+            <div class="property-group">StarterCharacter</div>
+            <p class="starter-animation-note">Rename a Character to <strong>StarterCharacter</strong> and drag it into StarterPlayer. Each spawn randomly chooses one of these characters. Without one, players use their own avatar.</p>
+            <div class="property-group">Character Animations</div>
+            <p class="starter-animation-note">Set an animation asset for each movement. Leave blank to use the default.</p>
+            <label class="property-row"><span>Idle</span><input data-starter-animation="idle" type="text" placeholder="lrpblxassetid://…"></label>
+            <label class="property-row"><span>Walk</span><input data-starter-animation="walk" type="text" placeholder="lrpblxassetid://…"></label>
+            <label class="property-row"><span>Run</span><input data-starter-animation="run" type="text" placeholder="lrpblxassetid://…"></label>
+            <label class="property-row"><span>Jump</span><input data-starter-animation="jump" type="text" placeholder="lrpblxassetid://…"></label>
+            <label class="property-row"><span>Fall</span><input data-starter-animation="fall" type="text" placeholder="lrpblxassetid://…"></label>
+            <label class="property-row"><span>Climb</span><input data-starter-animation="climb" type="text" placeholder="lrpblxassetid://…"></label>
+            <label class="property-row"><span>Swim</span><input data-starter-animation="swim" type="text" placeholder="lrpblxassetid://…"></label>
+            <div class="property-group">Movement</div>
+            <label class="property-row"><span>WalkSpeed</span><input data-starter-setting="walkSpeed" type="number" min="0" max="64" step="1"></label>
+            <label class="property-row"><span>JumpPower</span><input data-starter-setting="jumpPower" type="number" min="0" max="200" step="1"></label>
+            <label class="property-row"><span>Gravity</span><input data-starter-setting="gravity" type="number" min="0" max="400" step="0.1"></label>
+            <div class="property-group">Sounds</div>
+            <p class="starter-animation-note">Set a sound asset for each event. Leave blank to use the default.</p>
+            <label class="property-row"><span>Walk</span><input data-starter-sound="walk" type="text" placeholder="lrpblxassetid://…"></label>
+            <label class="property-row"><span>Jump</span><input data-starter-sound="jump" type="text" placeholder="lrpblxassetid://…"></label>
+            <label class="property-row"><span>Fall</span><input data-starter-sound="fall" type="text" placeholder="lrpblxassetid://…"></label>
+            <label class="property-row"><span>Ground</span><input data-starter-sound="ground" type="text" placeholder="lrpblxassetid://…"></label>
+            <label class="property-row"><span>Hit</span><input data-starter-sound="hit" type="text" placeholder="lrpblxassetid://…"></label>
+            <label class="property-row"><span>Death</span><input data-starter-sound="death" type="text" placeholder="lrpblxassetid://…"></label>
+          </div>
+          <div id="lighting-properties" hidden>
+            <div class="property-group">Time</div>
+            <label class="property-row"><span>ClockTime</span><input data-lighting="clockTime" type="number" min="0" max="24" step="0.1"></label>
+            <p class="starter-animation-note" id="lighting-time-readout"></p>
+            <label class="property-row"><span>Latitude</span><input data-lighting="geographicLatitude" type="number" min="-90" max="90" step="0.1"></label>
+            <div class="property-group">Lighting</div>
+            <label class="property-row"><span>Brightness</span><input data-lighting="brightness" type="number" min="0" max="10" step="0.1"></label>
+            <label class="property-row"><span>Exposure</span><input data-lighting="exposureCompensation" type="number" min="-3" max="3" step="0.1"></label>
+            <label class="property-row"><span>Ambient</span><input data-lighting-color="ambient" type="color"></label>
+            <label class="property-row"><span>OutdoorAmbient</span><input data-lighting-color="outdoorAmbient" type="color"></label>
+            <label class="property-row"><span>ColorShift_Top</span><input data-lighting-color="colorShiftTop" type="color"></label>
+            <label class="property-row"><span>ColorShift_Bottom</span><input data-lighting-color="colorShiftBottom" type="color"></label>
+            <label class="property-row"><span>GlobalShadows</span><input data-lighting-bool="globalShadows" type="checkbox"></label>
+            <div class="property-group">Fog</div>
+            <label class="property-row"><span>FogColor</span><input data-lighting-color="fogColor" type="color"></label>
+            <label class="property-row"><span>FogStart</span><input data-lighting="fogStart" type="number" min="0" step="1"></label>
+            <label class="property-row"><span>FogEnd</span><input data-lighting="fogEnd" type="number" min="0" step="1"></label>
+            <div class="property-group">Sky</div>
+            <label class="property-row"><span>Up</span><input data-sky-face="Up" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <label class="property-row"><span>Down</span><input data-sky-face="Down" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <label class="property-row"><span>Left</span><input data-sky-face="Left" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <label class="property-row"><span>Right</span><input data-sky-face="Right" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <label class="property-row"><span>Front</span><input data-sky-face="Front" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <label class="property-row"><span>Back</span><input data-sky-face="Back" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <button id="lighting-sky-reset" type="button">Reset sky to default</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <div class="studio-status"><span id="studio-message" role="status" aria-live="polite">Ready</span><span>Drag Select · Ctrl+click Add · Ctrl+A All · Right-drag Look · Delete Remove</span></div>
+  </div>
+  <div id="color-palette" class="color-palette" role="dialog" aria-label="Part colors" hidden><div id="color-palette-grid" class="color-palette-grid"></div><div class="palette-custom"><input id="palette-native" type="color" aria-label="Pick any color"><input id="palette-hex" type="text" maxlength="7" placeholder="#RRGGBB" spellcheck="false" aria-label="HEX color"><button id="palette-apply" type="button">Apply</button></div></div>
+  <input id="open-file" type="file" accept=".txt,text/plain,application/json" hidden>
+  <input id="rbxlx-file" type="file" accept=".rbxlx,application/xml,text/xml" hidden>
+  <input id="rbxm-file" type="file" accept=".rbxm,application/xml,text/xml" hidden>
+  <input id="decal-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  <input id="instance-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  <input id="tool-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  <input id="instance-sound-file" type="file" accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg" hidden>
+  <input id="character-clothing-file" type="file" accept="image/png" hidden>
+  <input id="character-face-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  <input id="mesh-model-file" type="file" accept=".glb,model/gltf-binary" hidden>
+  <dialog id="character-dialog" class="publish-dialog"><form id="character-form" method="dialog"><h2>Insert Character</h2><label>Username<input id="character-username" type="text" maxlength="60" autocomplete="off" placeholder="username" required></label><div class="publish-actions"><button id="character-default-dummy" type="button">Insert Default Dummy</button><button id="character-cancel" type="button">Cancel</button><button type="submit">Insert Player</button></div></form></dialog>
+  <dialog id="rbxlx-dialog" class="rbxlx-dialog"><h2 id="rbxlx-title">Import Place</h2><p id="rbxlx-status" role="status" aria-live="polite">Reading place file…</p><pre id="rbxlx-report"></pre><div class="rbxlx-actions"><button id="rbxlx-close" type="button">Close</button></div></dialog>
+  <dialog id="publish-dialog" class="publish-dialog">
+    <form id="publish-form" method="dialog">
+      <h2>Publish To LARPBLOX As</h2>
+      <label>Game Name<input id="publish-name" type="text" maxlength="60" required></label>
+      <label>Description<textarea id="publish-description" maxlength="1000"></textarea></label>
+      <label>Era <select id="publish-era"><option value="2016">2016</option><option value="2020">2020 (Beta)</option></select></label>
+      <p id="publish-status" role="status" aria-live="polite"></p>
+      <div class="publish-actions"><button type="button" id="publish-cancel">Cancel</button><button id="publish-submit" type="submit">Publish</button></div>
+    </form>
+  </dialog>
+  <dialog id="team-session-dialog" class="team-session-dialog">
+    <div class="team-session-heading"><h2>Team Create Session</h2><button id="team-session-close" type="button" aria-label="Close">×</button></div>
+    <label class="team-enabled-row"><input id="team-enabled" type="checkbox"> Enable Team Create</label>
+    <form id="team-invite-form" class="team-invite-form"><input id="team-invite-username" type="text" maxlength="60" autocomplete="off" placeholder="Player username"><button type="submit">Invite</button></form>
+    <p id="team-session-status" role="status"></p>
+    <h3>Players in session</h3><div id="team-session-players" class="team-session-players"></div>
+    <h3>Editors</h3><div id="team-session-editors" class="team-session-editors"></div>
+  </dialog>
+  <div id="team-player-menu" class="team-player-menu" hidden><button type="button" data-team-action="kick">Kick from session</button><button type="button" data-team-action="remove-access">Remove Team Access</button></div>
+  <dialog id="autosave-dialog" class="autosave-dialog" aria-labelledby="autosave-title">
+    <div class="autosave-dialog-head"><h2 id="autosave-title">Auto Saved Games</h2><button id="autosave-close" type="button" aria-label="Close auto saved games">×</button></div>
+    <div id="autosave-list" class="autosave-list"></div>
+  </dialog>
+  <dialog id="tool-grip-dialog" class="tool-grip-dialog" aria-label="Tool Grip Editor"><div class="tool-grip-head"><strong>Tool Grip Editor</strong><button id="tool-grip-close" type="button" aria-label="Close">×</button></div><div id="tool-grip-viewport"></div><div class="tool-grip-actions"><button id="tool-grip-move" type="button" class="active">Move</button><button id="tool-grip-rotate" type="button">Rotate</button><span id="tool-grip-values"></span><button id="tool-grip-cancel" type="button">Cancel</button><button id="tool-grip-save" type="button">Save</button></div><div id="tool-grip-size" class="tool-grip-size"><span>Handle size</span><label>X <input type="number" min="0.2" max="512" step="0.1"></label><label>Y <input type="number" min="0.2" max="512" step="0.1"></label><label>Z <input type="number" min="0.2" max="512" step="0.1"></label></div></dialog>
+  <script type="application/x-project-module" data-src="./studio.js?game-admin-bans-1"></script>
+  <script type="module" src="./page-start.js"></script>
+</body>
+</html>

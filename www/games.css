@@ -1,0 +1,69 @@
+.games-main { min-height: calc(100dvh - var(--chrome-h)); margin-left: var(--sidebar-w); background: #e4e4e4; }
+.catalog-layout { display: grid; grid-template-columns: minmax(0, 1fr) 214px; gap: 22px; padding: 8px 7px 30px 9px; }
+.catalog-content { min-width: 0; }
+.games-event-link { display: none; }
+.catalog-filters { display: flex; gap: 6px; height: 33px; }
+.catalog-filters label { display: block; width: 123px; height: 26px; }
+.catalog-filters select { width: 100%; height: 26px; padding: 0 8px; border: 1px solid #bababa; border-radius: 3px; color: #444; background: #fff; box-shadow: 0 1px 2px #0001; font-size: 12px; font-weight: 300; }
+.catalog-section { margin-bottom: 3px; }
+.catalog-heading { display: flex; align-items: center; justify-content: space-between; height: 26px; }
+.catalog-heading h1, .catalog-heading h2 { margin: 0; color: #454545; font-size: 17px; font-weight: 300; line-height: 1; }
+.catalog-heading a { display: grid; place-items: center; min-width: 67px; height: 20px; padding: 0 7px; border-radius: 3px; color: #fff; background: #00a6f0; font-size: 10px; white-space: nowrap; }
+.catalog-heading a:hover { background: #008ccc; }
+.catalog-row { display: flex; flex-wrap: nowrap; gap: 8px; min-height: 158px; overflow: hidden; padding: 1px 0 0 26px; }
+.catalog-expanded .catalog-row, .catalog-search-active .catalog-row { flex-wrap: wrap; overflow: visible; }
+.catalog-view-all { flex: none; }
+[hidden] { display: none !important; }
+.published-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.catalog-card { display: flex; flex: none; flex-direction: column; width: 108px; height: 158px; overflow: hidden; border: 1px solid #ccc; border-radius: 2px; background: #fff; box-shadow: 0 1px 2px #0004; }
+.catalog-card:hover, .catalog-card:focus-visible { outline: 2px solid #00a6f0; outline-offset: 1px; }
+.catalog-art { position: relative; display: block; flex: none; width: 106px; height: 106px; overflow: hidden; background: #bbb; }
+.catalog-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.catalog-art > span { position: absolute; right: 0; bottom: 0; left: 0; height: 13px; padding: 1px 3px; color: #fff; background: #111b; font-size: 8px; font-weight: 700; }
+.catalog-title { display: block; overflow: hidden; padding: 2px 4px 0; font-size: 11px; font-weight: 300; line-height: 15px; white-space: nowrap; text-overflow: ellipsis; }
+.catalog-playing { padding: 0 4px; color: #777; font-size: 9px; line-height: 14px; }
+.catalog-stat { overflow: hidden; padding: 0 4px; color: #777; font-size: 9px; line-height: 13px; white-space: nowrap; text-overflow: ellipsis; }
+.catalog-rating { display: flex; align-items: center; gap: 2px; height: 14px; margin: auto 3px 3px; border-top: 1px solid #ddd; }
+.catalog-rating span { color: #888; font-size: 11px; font-weight: 700; transform: rotate(-25deg); }
+.catalog-rating i { width: 13px; height: 4px; background: #888; }
+.catalog-ads { padding-top: 33px; }
+.catalog-ad { position: relative; width: 214px; height: 178px; margin-bottom: 19px; background-color: #fff; background-image: url("uploads/image-34.png"); background-size: 1369px 671px; color: #555; font-size: 11px; text-align: center; }
+.catalog-ad-first { background-position: -1149px -70px; }
+.catalog-ad-second { background-position: -1149px -269px; }
+.catalog-ad small { position: absolute; top: 100%; left: 0; color: #555; font-size: 9px; }
+.catalog-empty { margin: 22px 26px; color: #666; font-size: 13px; }
+@media (max-width: 1050px) { .catalog-layout { grid-template-columns: minmax(0, 1fr); } .catalog-ads { display: none; } }
+@media (max-width: 800px) { .games-main { margin-left: 52px; } }
+@media (max-width: 540px) { .games-main { margin-left: 0; } .catalog-layout { padding: 8px 12px 24px; } .catalog-row { padding-left: 0; } }
+@media (max-width: 540px) { .games-event-link { display: inline-block; margin-bottom: 8px; color: #006da6; font-weight: 700; } }
+
+html.phone-embedded, html.phone-embedded body { min-height: 100%; height: 100%; }
+html.phone-embedded body { overflow: auto; background: #e5e5e5; }
+html.phone-embedded .site-header, html.phone-embedded .site-sidebar { display: none !important; }
+html.phone-embedded .games-main { min-height: 100%; margin: 0; }
+html.phone-embedded .catalog-layout { display: block; padding: 10px 12px 20px; }
+html.phone-embedded .catalog-filters { flex-direction: column; gap: 5px; height: auto; margin-bottom: 14px; }
+html.phone-embedded .catalog-filters label { width: 100%; height: 39px; }
+html.phone-embedded .catalog-filters select { height: 39px; padding: 0 11px; border-radius: 0; background-color: #f0f0f0; font-size: 15px; }
+html.phone-embedded .catalog-section { margin-bottom: 8px; }
+html.phone-embedded .catalog-heading { height: 36px; }
+html.phone-embedded .catalog-heading h1, html.phone-embedded .catalog-heading h2 { font-size: 21px; }
+html.phone-embedded .catalog-heading a { min-width: 90px; height: 31px; font-size: 14px; }
+html.phone-embedded .catalog-row { gap: 10px; min-height: 193px; overflow-x: auto; padding: 2px 2px 8px; }
+html.phone-embedded .catalog-card { width: 31vw; max-width: 145px; height: 178px; }
+html.phone-embedded .catalog-art { width: 100%; height: auto; aspect-ratio: 1; }
+html.phone-embedded .catalog-title { font-size: 13px; line-height: 17px; }
+html.phone-embedded .catalog-playing, html.phone-embedded .catalog-stat { font-size: 11px; line-height: 15px; }
+html.phone-embedded .catalog-layout { padding: 10px 12px 18px; }
+html.phone-embedded .catalog-filters { margin-bottom: 9px; }
+html.phone-embedded .catalog-filters select { height: 39px; border: 1px solid #c8c8c8; background-color: #e9e9e9; color: #333; font-size: 15px; }
+html.phone-embedded .catalog-section { margin-bottom: 4px; }
+html.phone-embedded .catalog-heading { height: 40px; }
+html.phone-embedded .catalog-heading h1, html.phone-embedded .catalog-heading h2 { font-size: 22px; }
+html.phone-embedded .catalog-row { min-height: 174px; }
+html.phone-embedded .catalog-card { width: min(24vw, 122px); height: 169px; }
+html.phone-embedded .catalog-art { height: auto; aspect-ratio: 1; }
+html.phone-embedded .catalog-title { padding: 3px 4px 0; font-size: 13px; line-height: 16px; }
+html.phone-embedded .catalog-playing, html.phone-embedded .catalog-stat { font-size: 11px; }
+html.phone-embedded #featured-heading { font-size: 0; }
+html.phone-embedded #featured-heading::after { content: "Recommended"; font-size: 22px; }

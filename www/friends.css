@@ -1,0 +1,43 @@
+.friends-main { min-height: calc(100dvh - var(--chrome-h)); margin-left: var(--sidebar-w); padding: 76px 22px 38px; background: #e4e4e4; }
+.friends-content { width: min(970px, 100%); margin: 0 auto; }
+.friends-content h1 { margin: 0 0 5px; font-size: 30px; font-weight: 400; }
+.friends-tabs { display: grid; grid-template-columns: repeat(4, 1fr); height: 44px; background: #fff; box-shadow: 0 1px 4px #0004; }
+.friends-tabs button { border: 0; border-bottom: 4px solid transparent; background: transparent; color: #222; font-size: 17px; cursor: pointer; }
+.friends-tabs button[aria-selected="true"] { border-bottom-color: #00a5eb; }
+.friends-tabs button:hover { background: #f8f8f8; }
+.friends-content h2 { margin: 8px 0 5px; font-size: 22px; font-weight: 300; }
+.friend-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.friend-card { position: relative; display: flex; align-items: flex-start; gap: 12px; min-width: 0; height: 115px; padding: 11px; background: #fff; box-shadow: 0 1px 4px #0003; }
+.friend-card-link { display: flex; align-items: flex-start; gap: 12px; min-width: 0; width: 100%; text-decoration: none; }
+.friend-card-link img { flex: none; width: 92px; height: 92px; border: 1px solid #ccc; border-radius: 50%; background: #f7f7f7; object-fit: cover; }
+.friend-card-portrait { position: relative; display: block; flex: none; width: 92px; height: 92px; }
+.friend-card-portrait img { display: block; width: 100%; height: 100%; }
+.friend-join-button { position: absolute; right: 10px; bottom: 9px; padding: 4px 15px; border: 0; border-radius: 3px; background: #00a2e8; color: #fff; font-size: 13px; cursor: pointer; }
+.friend-join-button:hover { background: #008dcc; }
+.friend-join-button:disabled { opacity: .6; cursor: wait; }
+.activity-badge { position: absolute; right: -2px; bottom: -2px; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; color: #fff; }
+.activity-badge img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.activity-online { background: #00a2ff; }
+.activity-playing { background: #00b06f; }
+.activity-studio { background: #f68802; }
+.friend-card-name { display: block; min-width: 0; max-width: calc(100% - 35px); overflow: hidden; color: #555; font-size: 15px; white-space: nowrap; text-overflow: ellipsis; }
+.friend-card-link:hover .friend-card-name { color: #008fce; }
+.friend-card-menu { position: absolute; top: 6px; right: 9px; z-index: 1; }
+.friend-card-menu[open] { z-index: 3; }
+.friend-card-menu summary { width: 27px; height: 25px; list-style: none; color: #333; font: 700 20px Arial, sans-serif; line-height: 18px; text-align: center; cursor: pointer; }
+.friend-card-menu summary::-webkit-details-marker { display: none; }
+.friend-card-menu summary:hover { color: #008fce; }
+.friend-card-options { position: absolute; top: 28px; right: -8px; min-width: 105px; padding: 5px 0; background: #fff; box-shadow: 0 2px 6px #0005; }
+.friend-card-options button { display: block; width: 100%; padding: 7px 12px; border: 0; background: #fff; color: #555; font-size: 15px; text-align: left; cursor: pointer; }
+.friend-card-options button:hover { background: #eef7fc; color: #007fc0; }
+.friends-empty { margin: 0; padding: 15px; background: #bdbdbd; color: #777; text-align: center; }
+.friends-pagination { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0; }
+.friends-pagination button { min-width: 29px; height: 29px; border: 0; border-radius: 3px; background: #f4f4f4; color: #aaa; font-size: 19px; cursor: pointer; }
+.friends-pagination button:not(:disabled) { color: #555; }
+.friends-pagination button:disabled { cursor: default; }
+.friends-pagination span { font-size: 13px; }
+.sent-requests { margin-top: 26px; }
+.friends-status { min-height: 20px; margin: 12px 0 0; color: #ab351f; }
+.friends-tabs button:focus-visible, .friend-card a:focus-visible, .friend-card button:focus-visible, .friends-pagination button:focus-visible { outline: 2px solid #00a5eb; outline-offset: 2px; }
+@media (max-width: 870px) { .friend-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .friends-main { padding: 22px 10px; } .friend-card-grid { grid-template-columns: 1fr; } .friends-tabs button { font-size: 14px; } .friend-card { height: 102px; } .friend-card-link img, .friend-card-portrait { width: 78px; height: 78px; } .friend-card-portrait .activity-badge { width: 31px; height: 31px; } }

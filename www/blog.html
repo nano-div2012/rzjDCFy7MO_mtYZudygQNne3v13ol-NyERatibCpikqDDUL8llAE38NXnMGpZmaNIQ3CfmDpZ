@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="./runtime-state.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="blog.css">
+  <link rel="stylesheet" href="page-loading.css">
+  <link rel="stylesheet" href="./user-ads.css">
+</head>
+<body class="page-loading">
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-home" viewBox="0 0 20 20"><path d="m2 9 8-7 8 7M4.5 8v10h11V8M8 18v-6h4v6"/></symbol>
+    <symbol id="icon-person" viewBox="0 0 20 20"><circle cx="10" cy="5" r="3"/><path d="M4 18v-3c0-3 2-5 6-5s6 2 6 5v3z"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 20 20"><path d="M2 3h16v11H7l-4 3v-3H2zM5 7h10M5 10h7"/></symbol>
+    <symbol id="icon-avatar" viewBox="0 0 20 20"><circle cx="8" cy="5" r="2.5"/><path d="M2.5 17v-3c0-3 2-4.5 5.5-4.5 2 0 3.5.5 4.5 1.5M12 16l4.6-5 2 2-4.6 5-3 .5z"/></symbol>
+    <symbol id="icon-bag" viewBox="0 0 20 20"><rect x="3" y="6" width="14" height="12" rx="1"/><path d="M7 6V4a3 3 0 0 1 6 0v2M7 10h6"/></symbol>
+    <symbol id="icon-trade" viewBox="0 0 20 20"><path d="M3 5h14v10H3zM5 8h10M6 12h7M13 11l2 2-2 2"/></symbol>
+    <symbol id="icon-groups" viewBox="0 0 20 20"><circle cx="10" cy="5" r="2.5"/><circle cx="3.5" cy="7" r="2"/><circle cx="16.5" cy="7" r="2"/><path d="M5 18v-3c0-3 2-5 5-5s5 2 5 5v3zM1 17v-3c0-2 1-3 3-3M19 17v-3c0-2-1-3-3-3"/></symbol>
+    <symbol id="icon-blog" viewBox="0 0 20 20"><path d="M2 8h4l9-5v14l-9-5H2zM6 12l1 5h3M17 7l2-1M17 13l2 1"/></symbol>
+    <symbol id="icon-forums" viewBox="0 0 20 20"><path d="M2 3h13v10H6l-3 3v-3H2zM7 16h7l3 2v-9h-2"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="LARPBLOX Home"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAANCAMAAAAucZheAAAAwFBMVEW5EyLQFxrgk5W8GBzPWFzNUVXDMzjAHiPBJyzHPEDHPEDoen7cfoLsv8EAAAD+/Pz76Oj21dbzxsivAADtt7jhlZfUZmrnpae0AgXFNDnYdXjCKC3dhonOVFi4CA28FRmYAADFNDnFNzzOVVi8FhzTZ2vafoG6GxzAJSnCKi/JRUnMSk7BJyzLSEx/AAC9Gh68FhzLSEvQXWBVAAC/ICXEMzfHNTvRXmLXdHf73+C+ISa+JSrDHR3BHibCKi/ii47aoQ1oAAAAQHRSTlMYJe1ZoX5fluqd2P/I+gD/////FP767vomivNv9c1POwhyrO5L1PYNN4iWs1HUB2SQ8tgEi9D27tD/NWYRQtX61wfg5wAAAfpJREFUeNqFU4dy2zAMlWOnuwS4KWpY1rK8tx0nafL/fxVQTq/ttXflSQcQeHwEH8GITcdjN2X/GQH0/M9MxDpv05i852TS9aGicE6SlWQdTdfrgj22tg2gdVH8XCmlvBH8UIAhF1thJOsm8+yh1ZdhMs8ar82RpnffPtffASdsOc+ybJH0C2VpsnjwTsAnjDkPoBK2FxyBvN3N8jPRA4hdAEkTQqA3+WwpSwXwNQkEtQVBzkxQrnIP0DYeAT3ofcMBDMcqUyDoS8YWrNbId6kwJ1qvy+gXgdzTPqA+NnDJS9pIgx8GzjvOv6wUaEvljRUs3EYAFYKUSpN1r0GuQT2xDdEY2rACLnioE2/WckAE++kO1HigYMSWAlZZyLxu32/BhRxbYAACN6iQp77ZobCW7ApRG869BuvoCCM2FDDaWiIQplczYjIFm+cpBVpN6uHFg98e5tjmdIvyHviWjoQ6gDSYZcnxRHr3Spu4CwQeuE4VGOeOClPULwLSTXxVdajwHjAlXtuDWsArgjpfASsfKOwsEDR0XJ0ZuonpanFCcSQt0hfRNwebK05DVFUAVWEizMwIXeeZAF5FRMAmi/ipvrWVLJbGf0hebXre+zJEujiM2YBASf2YkJ90zMUTyVzpVy5owAaH33tbymlEXUr/nw/k8NcruPXyGzpHR/Aov6flAAAAAElFTkSuQmCC" alt="LARPBLOX"></a>
+    <nav class="top-links" aria-label="Main">
+      <a href="./games.html">Games</a><a href="./catalog.html">Catalog</a><a href="./develop.html">Develop</a><a href="./robux.html">ROBUX</a>
+    </nav>
+    <label class="search-box"><span class="sr-only">Search</span><input type="search" placeholder="Search" autocomplete="off"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-search"/></svg></label>
+    <div class="header-account" aria-label="Account"><span class="robux-icon">R$</span><span class="robux-balance">0</span><a class="settings-link" href="./settings.html" aria-label="Settings" title="Settings"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 1.5h4l.5 2.4 1.8.8 2.1-1.4 2.8 2.8-1.4 2.1.8 1.8 2.4.5v4l-2.4.5-.8 1.8 1.4 2.1-2.8 2.8-2.1-1.4-1.8.8-.5 2.4h-4l-.5-2.4-1.8-.8-2.1 1.4-2.8-2.8 1.4-2.1-.8-1.8-2.4-.5v-4l2.4-.5.8-1.8-1.4-2.1 2.8-2.8 2.1 1.4 1.8-.8z"/><circle cx="12" cy="12" r="3.2"/></svg></a></div>
+  </header>
+
+  <aside class="site-sidebar" aria-label="Sidebar">
+    <div class="sidebar-username" id="sidebar-username">Guest</div>
+    <nav class="sidebar-links" aria-label="Navigation">
+      <a href="./index.html"><svg><use href="#icon-home"/></svg>Home</a>
+      <a href="./profile.html"><svg><use href="#icon-person"/></svg>Profile</a>
+      <span><svg><use href="#icon-message"/></svg>Messages</span>
+      <a href="./avatar.html"><svg><use href="#icon-avatar"/></svg>Character</a>
+      <span><svg><use href="#icon-bag"/></svg>Inventory</span>
+      <span><svg><use href="#icon-trade"/></svg>Trade</span>
+      <a class="promocodes-link" href="./promocodes.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5v17M14 5H8a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H5"/></svg>Promocodes</a>
+      <a href="./groups.html"><svg><use href="#icon-groups"/></svg>Groups</a>
+      <a class="active" href="./blog.html" aria-current="page"><svg><use href="#icon-blog"/></svg>Blog</a>
+      <a href="./forums.html"><svg><use href="#icon-forums"/></svg>Forums</a>
+      <a class="sidebar-social sidebar-discord" href="https://discord.gg/HGbqUbBpTZ" target="_blank" rel="noopener" aria-label="Join the LARPBLOX Discord">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2a18.7 18.7 0 0 0-4.6-1.4l-.6 1.2a17.2 17.2 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.4.6 13.5 1 17.5a18.8 18.8 0 0 0 5.7 2.9l1.2-1.9-1.8-.9.4-.3a13.4 13.4 0 0 0 11 0l.4.3-1.8.9 1.2 1.9a18.8 18.8 0 0 0 5.7-2.9c.5-4.6-.8-8.7-3.3-12.3ZM8.8 14.7c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm6.4 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/></svg>Discord
+      </a>
+      <details class="sidebar-youtube">
+        <summary class="sidebar-social sidebar-youtube-button" aria-label="YouTube channels">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path d="m9.6 15.6 6.2-3.6-6.2-3.6v7.2Z" fill="#fff"/></svg>YouTube
+        </summary>
+        <div class="sidebar-youtube-links" aria-label="YouTube channels">
+          <a href="https://youtube.com/@stearly" target="_blank" rel="noopener">@stearly</a>
+          <a href="https://youtube.com/@iAmStearly" target="_blank" rel="noopener">@iAmStearly</a>
+        </div>
+      </details>
+      <a class="sidebar-social sidebar-twitter" href="https://x.com/stearly__" target="_blank" rel="noopener" aria-label="Follow @stearly on X">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.5l7.3-8.4L1.2 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.7 3.9H4.9L17.8 20Z"/></svg>Twitter
+      </a>
+    </nav>
+    <a class="sidebar-event-link" href="./credits-event.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAABACAMAAABFuyXmAAAAwFBMVEVjmmLs1aPXnZOk2dOgaVmbkmmcp59aVTUaHh5XZEw3T0qR0as0Vzbh4tF0rZeNTzfVoHTLcW92yW1fPCvYzGiP0XdVNlCWNi0pKEVpdY1IhtI7lNSmtsUuVZA5hjp7xK2kcaGyTMhJesZAkD7LfoDtv8D4+/psdXKPl5WwtbNwRjNOWFOnqqjvx8hviIZrZlKWpKPQ9/Tntrb45+gtODFUaWfy19aX181XdnDP6OZnaGVvlZBMZFmIiYe09vDkqKjI3bYMAAAAQHRSTlP/////////////////////////////////////////////////////////////////////////////////////73leyQAABXBJREFUeNpVloliozYQhoXQBRgMiZNs0u2xPYQUzoAhxGDz/m/VX9jZpmNsC/QxmvlHEpC7O3K1IAiuDSlff9r9/T1+yZ2jGGtIIHdSgnXMte9K3SCejn0mg11DM7a52dOKMvztAb1eId5prStGmkrrfkQvQ0P3dA9j2R7OiGNGMepMct17vdbdU6arjGoNivUaHgERRjmnet0LTaVkekQfjg2qcBmuyAPy4avWKfE03+2EXp8QFt+YTldPLjDywAmvdM8JGTXbSYzLGHPM0x5Djhm7QoizAsP1+LpjyICnLqCne4Y0tgReyYG7SywAVL1KiiattguvHUhEPjJGPM4gAXTCedXpnl0VgWQZWIEexon3wDmuU3hxzjNG02rsnXCM4k9nqecR74B4gka6ojAXs+dRmlFKWSnoCsFiQDTlJNjdDJHhxjjWIxVtHMeCCfx6JO3SQAYMjoKmCThS8zxv7Dp2ph21JZrwlPa0kV3PmnUdq6zr+pV2Xbf2jFWViwu1phvE+p6yyulFs76vVhoDQu9Iq26sKDyNtKF9pemI07XqqrXCYHRktIsr+jdk8DaIuaPqaMfomqZ0XFe9jhhnHbMKt1cpSdeOsiZgrGPVmq1IzsWUYczun46ulIInXppCBBhDatwp4DTooWcf9xpqeIgJ1zCfbouBcCdArL9Y7MTERd4sRei0DMMicKLz83/GxQ0KimHZHTeTsuGnYrPTCY2m4TeoWKxdwvBYDGfZWJEXp43AkZ9+QuES2bwsjSFWcsHPuT1bW5rSmrIpbhAJF2uERV9u4MlY9JoyN9Y0ZS6vUDSHYU3C01DkYR5IZvI83+IpGnnC/HFQFNUhAgqRn4u8wGQoAmdHBTtuUBRFsynrZRlygMe85KU9lwYhnvK8hALCow6K2ro2VsSmLQpbNJ4V1pxLYEV5KgXfIN9vTRSjZ7bTYIvF885b4NaeyvxUehv0nrTWtG2OtPLF2LPJBeSwSPVkkKKgwnlqh/xq0zQN06mB5VuGrtUEwjjo4+2ruYp+mnBmalQe1Ff7hCgmByczIdOE5bR8jvbF3DBSymvRC0JqkQ/5cMpPW2+Lr4FMwCD5AoXzHKMVKJWfGz9vrY1RV3xsCbOibI1pDdnBUyjQHkw54EILJy1OIZM5m1Kc8zpfjiH2ATLXNanr+vm5ns0Xm2d0TNMSDhhPvL/7wvdLIb77XxP1nb1HyVwTN7WLZRiC4PExCFwOm5D4DtMwQN2hCImZUHxTT1eqrZGeNeRTCkQLmNhcIAdUqxV/BAWiron1yy3Hq/m2Je6u2iBuU56LARUdJtxvamTnDpexezotqOuUzIkPMkmQ0oSGS7R15obBE4Ek78jCv+AHhoyEO/Xf3j4X8Ztb2zfo4l8xkQj//X+Ug6Lt/vd5bqfjDM3c0JiJfljUbftxgxBIOM2qKJT69YjZPChUHisFKoXFMXZQiHWjpFKJuITqBSfz8ZBy9RioxI26GBeT4hKzSypf1Eq9vPyCm9L9vVKPKlnmBZm++YTsZHo4HJTy52JSf35Tvyh5f5Dh4x/q9+M8TPPgoEUdDvxwDENEpp43KD3I6dsPFSqUjCx+hLjVnisZ+vVwss2vLy9hMByPi3/8oZbarWmSbHugUsUQXZwspfqmilh/xJdL8U3NTpjkc6ckSQQxt/Xkxf0m8sUfgmfhR2B2O+yl27aaRJD84mNBbdvqG4pTP9et8/PbzjGc4+EI6mqbqzf//XvbJmBQ2x1JsbfjMYkXld9deS6Xt4+Pq6dIJO794478Rrpx9Gi2l8stsssWmyv2xjw8PJC/CJ5K2ytKQL5SN+bB7V4YUI9rxprl+l7kArs4878LgXgcEz2QfwGkavhMt7zxKwAAAABJRU5ErkJggg==" width="321" height="572" alt="LARPBLOX Best Games Gets Credits"></a>
+  </aside>
+
+  <div class="page-loading-indicator" role="status" aria-label="Loading page"><img src="data:image/gif;base64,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" alt=""></div>
+
+  <div data-user-ad-slot="horizontal"></div>
+  <main class="blog-main">
+    <div class="blog-page">
+      <h1>Blog</h1>
+      <article class="blog-post">
+        <header class="blog-post-header">
+          <div>
+            <h2>UGC Aftermath</h2>
+            <p class="blog-post-date"><time datetime="2026-11-06">06/11/2026</time></p>
+          </div>
+          <a class="blog-author" href="https://websim.com/@stearly" target="_blank" rel="noopener">
+            <img src="https://images.websim.com/avatar/stearly" alt="">
+            <span>@stearly</span>
+          </a>
+        </header>
+        <div class="blog-post-body">
+          <p>We’ve heard reports of UGC hats disappearing unexpectedly. Your hats are meant to be permanent: they stay in the catalog unless their creator deliberately deletes them from the Edit page.</p>
+          <p>If a creator chooses to delete a hat, every player who paid for it will automatically receive a refund for the full amount they spent, including purchases of multiple limited copies. We’re sorry for the frustration and want everyone to get their UGC back.</p>
+          <p>To help make things right, redeem <strong>IWantMyUGCSBack</strong> for 3,200 LARPBLOX ROBUX. The code is limited to 100 redemptions.</p>
+        </div>
+      </article>
+      <article class="blog-post">
+        <header class="blog-post-header">
+          <div>
+            <h2>User Ads Are Disabled (Temporarily)</h2>
+            <p class="blog-post-date"><time datetime="2026-11-05">05/11/2026</time></p>
+          </div>
+          <a class="blog-author" href="https://websim.com/@stearly" target="_blank" rel="noopener">
+            <img src="https://images.websim.com/avatar/stearly" alt="">
+            <span>@stearly</span>
+          </a>
+        </header>
+        <div class="blog-post-body">
+          <p>User Ads are temporarily paused because they were broken and causing parts of pages to glitch out. We’ve disabled them for now while we work on it. User Ads will be back soon!</p>
+        </div>
+      </article>
+      <article class="blog-post">
+        <header class="blog-post-header">
+          <div>
+            <h2>XBOX Mode Breaks Larpblox</h2>
+            <p class="blog-post-date"><time datetime="2026-10-24">24/10/2026</time></p>
+          </div>
+          <a class="blog-author" href="https://websim.com/@stearly" target="_blank" rel="noopener">
+            <img src="https://images.websim.com/avatar/stearly" alt="">
+            <span>@stearly</span>
+          </a>
+        </header>
+        <div class="blog-post-body">
+          <p>Hello everyone! On 24/10/2026, we added XBOX Mode for the players that wants the XBOX One old Roblox pages UI! It's pretty good, and accurate with few modifications compared to the original! However, leaving XBOX Mode breaks Larpblox for you until you refresh the page so right now it's not recommended for use, but you can still use it if you want to see what it looks like! Have fun &lt;3</p>
+          <p><strong>Update 25/10/2026:</strong> This issue is fixed. Quitting XBOX Mode now keeps you signed in.</p>
+        </div>
+      </article>
+      <article class="blog-post">
+        <header class="blog-post-header">
+          <div>
+            <h2>Larpblox Halloween Update!</h2>
+            <p class="blog-post-date"><time datetime="2026-10-22">22/10/2026</time></p>
+          </div>
+          <a class="blog-author" href="https://websim.com/@stearly" target="_blank" rel="noopener">
+            <img src="https://images.websim.com/avatar/stearly" alt="">
+            <span>@stearly</span>
+          </a>
+        </header>
+        <div class="blog-post-body">
+          <p>Added background musics, added a halloween theme and few hats!</p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script type="application/x-project-module" data-src="./music.js"></script>
+  <script type="application/x-project-module" data-src="./page-loading.js"></script>
+  <script type="application/x-project-module" data-src="./blog.js"></script>
+  <script type="application/x-project-module" data-src="./wallet.js"></script>
+  <script type="module" src="./page-start.js"></script>
+  <script type="module" src="./user-ads.js"></script>
+</body>
+</html>

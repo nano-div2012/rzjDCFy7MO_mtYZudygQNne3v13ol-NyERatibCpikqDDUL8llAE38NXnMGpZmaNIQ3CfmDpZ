@@ -1,0 +1,12 @@
+.item-comments { margin:24px 0; padding:16px; border:1px solid #ddd; background:#fff; }
+.item-comments h2 { margin:0 0 12px; font-size:20px; font-weight:400; }
+.item-comment-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-bottom:14px; }
+.item-comment-form textarea { min-height:64px; resize:vertical; padding:8px; border:1px solid #bbb; font:inherit; }
+.item-comment-form button { align-self:start; padding:7px 12px; border:1px solid #aaa; background:#eee; cursor:pointer; }
+.item-comment-status { min-height:16px; color:#a22; font-size:12px; }
+.item-comment { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; padding:10px 0; border-top:1px solid #e5e5e5; }
+.item-comment-user { display:flex; align-items:center; gap:7px; color:#1769aa; text-decoration:none; }
+.item-comment-user img { width:28px; height:28px; border-radius:50%; }
+.item-comment p { grid-column:1/-1; margin:2px 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.item-comment time { color:#888; font-size:11px; }
+@media(max-width:540px) { .item-comment-form { grid-template-columns:1fr; } }

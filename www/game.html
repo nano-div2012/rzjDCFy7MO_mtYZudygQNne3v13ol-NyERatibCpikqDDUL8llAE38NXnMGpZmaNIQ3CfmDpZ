@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="./runtime-state.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="game-title" content="Baseplate">
+  <title>Baseplate</title>
+  <script src="./game-frame.js"></script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?hud=era-2020-beta-1">
+  <link rel="stylesheet" href="gamepad-keyboard.css">
+  <link rel="stylesheet" href="control-pc-together.css">
+  <link rel="stylesheet" href="studio-gui.css">
+  <link rel="stylesheet" href="user-ads.css">
+  <link rel="stylesheet" href="badges.css">
+  <link rel="stylesheet" href="game-admin.css">
+  <link rel="stylesheet" href="boombox.css">
+  <link rel="stylesheet" href="disaster-survival.css">
+  <link rel="stylesheet" href="horrific-housing.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.min.js",
+        "three/addons/": "./vendor/three/examples/jsm/",
+        "https://esm.sh/three-csg-ts@3.1.13?external=three": "./vendor/three-csg-ts.mjs",
+        "cannon-es": "./vendor/cannon-es.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="game" aria-label="3D game">
+    <div class="game-ad-cube" data-user-ad-slot="box" aria-label="Sponsored game"></div>
+    <div class="game-ad-banner" data-user-ad-slot="horizontal" aria-label="Advertisement"></div>
+    <div id="game-gui-layer" class="lb-gui-layer"></div>
+    <div id="status" role="status">Loading character…</div>
+    <div id="session-replaced" class="session-replaced" role="alert" hidden>Same account launched from different session.</div>
+    <div id="update-freeze" class="update-freeze" hidden>
+      <div class="update-banner" role="alert">LarpBlox just got a new update. Please go to the latest version.</div>
+    </div>
+    <div id="connection-status" class="connection-status" role="status" hidden><span id="connection-status-text"></span><a id="connection-servers-link" href="./preview.html" hidden>Servers</a></div>
+    <div id="bubble-stack" class="bubble-stack" aria-hidden="true" hidden>
+      <div id="bubble-messages" class="bubble-messages"></div>
+      <div class="bubble-distant">...</div>
+    </div>
+
+    <header class="topbar" aria-label="Game bar">
+      <div class="topbar-actions">
+        <button id="menu-button" class="topbar-button" type="button" aria-label="Game menu" aria-expanded="false" title="Game menu">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAyCAMAAADbXS0mAAAAwFBMVEUAAAD+/v4AAAAAAAAAAACfn5/j4+MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACfCfEVAAAAQHRSTlMG/i9MY3VSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADszSPAAAAE5JREFUeNrtlLENwCAQxJ57YP+RAw1Jy4kiQnZvl474Bb1Y9BUoJscCcgM6Fmie31ZAmVk3GYoU38I2rz8LDgHAkTgSRwKOxJE40rVHegCPeAoJzKqMtAAAAABJRU5ErkJggg==" alt="">
+        </button>
+        <button id="chat-button" class="topbar-button" type="button" aria-label="Chat" aria-controls="chat-panel" aria-expanded="false" title="Chat">
+          <img id="chat-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA1CAMAAAAjxtjyAAAAwFBMVEUAAAD+/v4AAAAAAAD19fX29vYXFxerq6vl5eXn5+cDAwNHR0d6enpUVFRfX19paWl5eXmgoKDJycnX19fj4+Pv7+/w8PA3NzecnJzh4eE8PDxJSUlTU1Nvb2+Dg4OcnJyfn5/GxsbNzc3n5+cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgktFvAAAAQHRSTlMH/i9PrtEUi2vTYWl1MHRVEyO1tlLmeWR3sl5CUHUhTZUxbJcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhyslbgAAATNJREFUeNrd1ll3gjAQBeBwQ7BRu4lt7WqX//8f2yQgtNyRTPrQZR7wHuXj6MkkozE/UttKVdsDrJT1bQgtxBgubVYtJ9BmFoHIKAaB+XX7kBOY44Kcwrxe+TXw4rquT7p3eebw0oVUN0bOHNapo+KzhUxh07WiM3IGW8fT0Q00g0P0u6TFsGNuP2dwuEg3nIebeabQJHm1Dt0nZAlae7bqul3IfDnivum6XchSy4VfOuwEkv/+7iiCpUcHnw8vbvZApsf8k6uKYONmRsBO+PCNux2GY5bOh9fw6qdDZdxQZD5gHx9/c8SlVvw6H+6jW5OZcnw+WB+uCwsg9x9BWuRNvNh8Nl4er3MDvNO5A3y0OtfDZ+UX7eFG7RL0emfgY8eoncFD264KXDxGgQJoUMb+Xb0DcTsMyNm8o28AAAAASUVORK5CYII=" alt="">
+        </button>
+        <button id="backpack-button" class="topbar-button" type="button" aria-label="Backpack" aria-controls="backpack-panel" aria-expanded="false" title="Backpack">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAA4CAMAAACxHeq+AAAAwFBMVEUAAAD+/v4AAAAAAADp6ekAAACGhobr6+v39/cXFxdLS0ukpKTMzMzHx8fc3NzW1tbl5eUeHh4sLCwmJiYhISE0NDQ8PDxHR0dXV1dtbW12dnacnJyenp6kpKS5ubm+vr62trbJycnNzc3X19fQ0NDt7e3y8vJ/f38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACDaDdCAAAAQHRSTlMH/TBPr2OJlM5kFy9Lt1Vj2BEdUG1Fa4I1gXd3g34zWq5smoW956KFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhSBXnwAAAV1JREFUeNrt1NmWgyAMBmATxLrW7vu+vv8bDlCtIAGmFzNnLua/UvwOtSQxin4xw0cKkD6G36AHIV9JDyFbgpbSbwswUnixeodRslgkI/UmPnuUomIqlbw+enAs92VN5N6x26LcLGEMRRhL5B3SMq9jIBLXOVEKcKZfnvEAPBmMDey1Quu2VkvVOuOcaeE8W6sThLqzE7XwZGTUocDkjc/akfXT6LNRi5uy1slLfdOro2qxYUgWQOiNXh2Fp+goFuLUwi4rtYXnbjy38MWNLxaGlQuvwMaxr8n7GK60vQKFISY6N2+bvI9Fd5XGPBdl14029sTAy7uL3ZcW5rMTbU8zbmHRuRllM/GAwmpRGxWur5tY9GL7sI2+3us6bH6hmxF93cJ7gN17XMTFDmDvxMiMcXnd01hthr0JRLL5MfC9/Mdu/MlH5qNJ+Rm8Ddstat0VSvf/w9rs3FCiP5QvXFQN8gruUjIAAAAASUVORK5CYII=" alt="">
+        </button>
+        <button id="record-indicator-button" class="topbar-button record-indicator-button" type="button" aria-label="Stop recording video" title="Stop recording" hidden>
+          <img src="assets/recording-icon.png" alt="">
+        </button>
+      </div>
+      <div class="player-hud" id="hud-stats">
+        <div class="player-hud-main">
+          <span id="hud-username">Guest</span>
+          <div class="health-track" aria-label="Health: 100 percent"><div class="health-fill"></div></div>
+        </div>
+      </div>
+    </header>
+    <div id="session-failed" class="session-failed" role="alert" hidden>Session failed: Only available with one session.</div>
+
+    <div id="damage-overlay" class="damage-overlay" aria-hidden="true"></div>
+    <img id="shift-lock-cursor" class="shift-lock-cursor" src="MouseLockedCursor.png" alt="" aria-hidden="true" hidden>
+    <div id="gamepad-crosshair" class="gamepad-crosshair" aria-hidden="true" hidden></div>
+    <button id="shift-lock-toggle" class="shift-lock-toggle" type="button" aria-label="Enable shift lock" aria-pressed="false">
+      <img src="uploads/mouseLock_off.png" alt="">
+    </button>
+    <div id="tool-hotbar" class="tool-hotbar" role="toolbar" aria-label="Tool hotbar" hidden></div>
+
+    <div id="mobile-controls" class="mobile-controls" aria-label="Touch controls">
+      <div id="mobile-joystick" class="mobile-joystick" role="button" aria-label="Move" tabindex="0">
+        <div id="mobile-joystick-thumb" class="mobile-joystick-thumb"></div>
+      </div>
+      <button id="mobile-jump" class="mobile-jump" type="button" aria-label="Jump"></button>
+    </div>
+
+    <section id="chat-panel" class="chat-panel" aria-label="Chat" hidden>
+      <div class="chat-history">
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+      </div>
+      <form id="chat-form" class="chat-form" hidden>
+        <input id="chat-input" type="text" maxlength="180" autocomplete="off" aria-label="Chat message" placeholder="To chat click here or press &quot;/&quot; key">
+      </form>
+      <div id="quick-chat" class="quick-chat" aria-label="Quick Chat" hidden>
+        <button type="button" data-quick-chat="hello">Hello!</button>
+        <button type="button" data-quick-chat="thanks">Thanks!</button>
+        <button type="button" data-quick-chat="goodGame">Good game!</button>
+        <button type="button" data-quick-chat="help">Please help!</button>
+        <button type="button" data-quick-chat="follow">Follow me!</button>
+        <button type="button" data-quick-chat="yes">Yes!</button>
+        <button type="button" data-quick-chat="no">No!</button>
+      </div>
+    </section>
+
+    <aside id="player-list" class="player-list" aria-label="Players">
+      <div id="player-rows" class="player-rows"><div class="player-row">Guest</div></div>
+    </aside>
+    <div id="player-action-menu" class="player-action-menu" role="menu" aria-label="Player options" hidden></div>
+    <div id="game-friend-notifications" class="game-friend-notifications" aria-live="polite"></div>
+
+    <section id="backpack-panel" class="backpack-panel" hidden aria-label="Backpack">
+      <div class="backpack-inventory">
+        <div class="backpack-search">
+          <input id="backpack-search" type="text" placeholder="Search" aria-label="Search inventory" autocomplete="off">
+          <span class="backpack-search-placeholder" aria-hidden="true">Search</span>
+        </div>
+        <div id="backpack-extra" class="backpack-extra"></div>
+      </div>
+      <div id="backpack-slots" class="backpack-slots"></div>
+    </section>
+
+    <section id="menu-panel" class="menu-overlay" hidden aria-label="Game menu">
+      <div class="menu-window" role="dialog" aria-modal="true" aria-label="Game menu">
+        <div class="menu-tabs" role="tablist" aria-label="Menu sections">
+          <button class="menu-tab active" type="button" data-menu-tab="players"><img src="assets/2016-ui/PlayersTabIcon@2x.png" alt="">Players</button>
+          <button class="menu-tab" type="button" data-menu-tab="settings"><img src="assets/2016-ui/GameSettingsTab@2x.png" alt="">Settings</button>
+          <button class="menu-tab" type="button" data-menu-tab="report"><img src="assets/2016-ui/ReportAbuseTab@2x.png" alt="">Report</button>
+          <button class="menu-tab" type="button" data-menu-tab="help"><img src="assets/2016-ui/HelpTab@2x.png" alt="">Help</button>
+          <button class="menu-tab" type="button" data-menu-tab="record"><img src="assets/2016-ui/RecordTab@2x.png" alt="">Record</button>
+        </div>
+        <div class="menu-pages">
+          <div class="menu-page" data-menu-page="players">
+            <div class="menu-row">✉ <span>Invite friends to play</span></div>
+            <div id="menu-player-rows"></div>
+          </div>
+          <div class="menu-page" data-menu-page="settings" hidden>
+            <div class="settings-row"><span>Shift Lock Switch</span><button class="settings-arrow" type="button" data-setting="shiftLockEnabled" data-delta="-1" aria-label="Turn shift lock switch off">❮</button><output id="shift-lock-value">Off</output><button class="settings-arrow" type="button" data-setting="shiftLockEnabled" data-delta="1" aria-label="Turn shift lock switch on">❯</button></div>
+            <div class="settings-row"><span>Camera Mode</span><button class="settings-arrow" type="button" data-setting="camera" data-delta="-1" aria-label="Previous camera mode">❮</button><output id="camera-mode-value">Default (Classic)</output><button class="settings-arrow" type="button" data-setting="camera" data-delta="1" aria-label="Next camera mode">❯</button></div>
+            <div class="settings-row"><span>Movement Mode</span><button class="settings-arrow" type="button" disabled aria-label="Movement mode unavailable">❮</button><output id="movement-mode-value">Default (Keyboard)</output><button class="settings-arrow" type="button" disabled aria-label="Movement mode unavailable">❯</button></div>
+            <div class="settings-row"><span>Mouse Sensitivity</span><button class="settings-arrow" type="button" data-setting="sensitivity" data-delta="-1" aria-label="Decrease mouse sensitivity">❮</button><div class="settings-scale" data-scale="sensitivity" role="group" aria-label="Mouse sensitivity"></div><button class="settings-arrow" type="button" data-setting="sensitivity" data-delta="1" aria-label="Increase mouse sensitivity">❯</button></div>
+            <div class="settings-row"><span>Volume</span><button class="settings-arrow" type="button" data-setting="volume" data-delta="-1" aria-label="Decrease volume">❮</button><div class="settings-scale" data-scale="volume" role="group" aria-label="Volume"></div><button class="settings-arrow" type="button" data-setting="volume" data-delta="1" aria-label="Increase volume">❯</button></div>
+            <div class="settings-row"><span>Fullscreen</span><button class="settings-arrow" type="button" data-setting="fullscreen" data-delta="-1" aria-label="Turn fullscreen off">❮</button><output id="fullscreen-value">Off</output><button class="settings-arrow" type="button" data-setting="fullscreen" data-delta="1" aria-label="Turn fullscreen on">❯</button></div>
+            <div class="settings-row"><span>Graphics Mode</span><button class="settings-arrow" type="button" data-setting="graphicsMode" data-delta="-1" aria-label="Previous graphics mode">❮</button><output id="graphics-mode-value">Automatic</output><button class="settings-arrow" type="button" data-setting="graphicsMode" data-delta="1" aria-label="Next graphics mode">❯</button></div>
+            <div class="settings-row" id="graphics-quality-row"><span>Graphics Quality</span><button class="settings-arrow" type="button" data-setting="graphicsQuality" data-delta="-1" aria-label="Decrease graphics quality">❮</button><div class="settings-scale" data-scale="graphicsQuality" role="group" aria-label="Graphics quality"></div><button class="settings-arrow" type="button" data-setting="graphicsQuality" data-delta="1" aria-label="Increase graphics quality">❯</button></div>
+          </div>
+          <div class="menu-page" data-menu-page="report" hidden>
+            <div class="menu-row">Report Abuse</div>
+          </div>
+          <div class="menu-page help-page" data-menu-page="help" hidden>
+            <div class="help-columns desktop-help">
+              <div class="help-column">
+                <section class="help-group" aria-labelledby="movement-heading">
+                  <h2 id="movement-heading">Character Movement</h2>
+                  <div class="help-row"><strong>Move Forward</strong><span>W/Up Arrow</span></div>
+                  <div class="help-row"><strong>Move Backward</strong><span>S/Down Arrow</span></div>
+                  <div class="help-row"><strong>Move Left</strong><span>A/Left Arrow</span></div>
+                  <div class="help-row"><strong>Move Right</strong><span>D/Right Arrow</span></div>
+                  <div class="help-row"><strong>Jump</strong><span>Space</span></div>
+                </section>
+                <section class="help-group" aria-labelledby="camera-heading">
+                  <h2 id="camera-heading">Camera Movement</h2>
+                  <div class="help-row"><strong>Rotate</strong><span>Right Mouse Button</span></div>
+                  <div class="help-row"><strong>Shift Lock</strong><span>Shift (enable in Settings)</span></div>
+                  <div class="help-row"><strong>Zoom In/Out</strong><span>Mouse Wheel</span></div>
+                  <div class="help-row"><strong>Zoom In</strong><span>I</span></div>
+                  <div class="help-row"><strong>Zoom Out</strong><span>O</span></div>
+                </section>
+              </div>
+              <div class="help-column">
+                <section class="help-group" aria-labelledby="accessories-heading">
+                  <h2 id="accessories-heading">Accessories</h2>
+                  <div class="help-row"><strong>Equip Tools</strong><span>1,2,3...</span></div>
+                  <div class="help-row"><strong>Unequip Tools</strong><span>1,2,3...</span></div>
+                  <div class="help-row"><strong>Drop Tool</strong><span>Backspace</span></div>
+                  <div class="help-row"><strong>Use Tool</strong><span>Left Mouse Button</span></div>
+                  <div class="help-row"><strong>Drop Hats</strong><span>+</span></div>
+                </section>
+                <section class="help-group" aria-labelledby="menu-items-heading">
+                  <h2 id="menu-items-heading">Menu Items</h2>
+                  <div class="help-row"><strong>ROBLOX Menu</strong><span>ESC</span></div>
+                  <div class="help-row"><strong>Backpack</strong><span>~</span></div>
+                  <div class="help-row"><strong>Playerlist</strong><span>TAB</span></div>
+                  <div class="help-row"><strong>Chat</strong><span>/ or Enter</span></div>
+                </section>
+              </div>
+              <div class="help-column">
+                <section class="help-group" aria-labelledby="misc-heading">
+                  <h2 id="misc-heading">Misc</h2>
+                  <div class="help-row"><strong>Screenshot</strong><span>Print Screen</span></div>
+                  <div class="help-row"><strong>Record Video</strong><span>F12</span></div>
+                  <div class="help-row"><strong>Dev Console</strong><span>F8</span></div>
+                  <div class="help-row"><strong>Fullscreen</strong><span>F11</span></div>
+                </section>
+              </div>
+            </div>
+            <div class="help-mobile mobile-help">
+              <section class="help-group" aria-labelledby="touch-controls-heading">
+                <h2 id="touch-controls-heading">Touch Controls</h2>
+                <div class="help-row"><strong>Jump</strong><span>Tap Jump</span></div>
+                <div class="help-row"><strong>Rotate Camera</strong><span>Drag screen</span></div>
+                <div class="help-row"><strong>Zoom In/Out</strong><span>Pinch screen</span></div>
+              </section>
+              <section class="help-group" aria-labelledby="touch-menu-heading">
+                <h2 id="touch-menu-heading">Menu Items</h2>
+                <div class="help-row"><strong>Game Menu</strong><span>Tap menu icon</span></div>
+                <div class="help-row"><strong>Backpack</strong><span>Tap backpack icon</span></div>
+                <div class="help-row"><strong>Chat</strong><span>Tap chat icon</span></div>
+              </section>
+            </div>
+          </div>
+          <div class="menu-page" data-menu-page="record" hidden>
+            <button id="record-video-button" class="menu-row record-video-button" type="button">Record Video</button>
+            <p id="record-video-error" class="record-video-error" role="status" aria-live="polite" hidden></p>
+          </div>
+        </div>
+        <div class="menu-actions">
+          <button id="reset-button" type="button"><kbd>R</kbd>Reset Character</button>
+          <button id="leave-button" type="button"><kbd>L</kbd>Leave Game</button>
+          <button id="resume-button" type="button"><kbd>ESC</kbd>Resume Game</button>
+        </div>
+      </div>
+      <div id="menu-confirm" class="menu-confirm" role="alertdialog" aria-modal="true" aria-labelledby="menu-confirm-title" hidden>
+        <h2 id="menu-confirm-title"></h2>
+        <div class="menu-confirm-actions">
+          <button id="menu-confirm-yes" class="menu-confirm-primary" type="button"></button>
+          <button id="menu-confirm-no" class="menu-confirm-secondary" type="button"></button>
+        </div>
+      </div>
+    </section>
+    <div id="video-recorded-notification" class="video-recorded-notification" aria-live="polite" aria-hidden="true">
+      <div class="video-recorded-copy"><strong>Video Recorded</strong><span>Check out your videos folder to see it.</span></div>
+      <button id="video-recorded-hooray" type="button">Hooray</button>
+    </div>
+  </main>
+  <div id="game-loading-screen" class="game-loading-screen" role="status" aria-live="polite">
+    <div class="game-loading-copy">
+      <h1 id="loading-game-title">Welcome to Baseplate</h1>
+      <p id="loading-publisher">By ...</p>
+    </div>
+    <div class="game-loading-indicator">
+      <img src="loadingCircle.png" alt="" aria-hidden="true">
+      <span id="loading-indicator-text">Loading</span>
+    </div>
+    <button id="loading-retry" class="loading-retry" type="button" hidden>Retry</button>
+  </div>
+  <script type="module" src="./loading.js"></script>
+  <script type="application/x-project-module" data-src="./release-watch.js"></script>
+  <script type="application/x-project-module" data-src="./ui.js?hud=era-2020-beta-1"></script>
+  <script type="application/x-project-module" data-src="./app.js?game-admin-bans-1"></script>
+  <script type="module" src="./page-start.js"></script>
+  <script type="module" src="./user-ads.js"></script>
+</body>
+</html>

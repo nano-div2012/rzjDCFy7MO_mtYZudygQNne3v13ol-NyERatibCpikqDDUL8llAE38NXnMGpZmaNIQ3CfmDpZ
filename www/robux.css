@@ -1,0 +1,25 @@
+.robux-main{min-height:calc(100dvh - var(--chrome-h));margin-left:var(--sidebar-w);background:#f2f4f5}.robux-page{max-width:1000px;margin:auto;padding:6px 14px 60px}.robux-page h1{margin:0 0 26px;font-size:42px;font-weight:300;line-height:1.35}.robux-page h1 sup{font-size:16px;vertical-align:top;margin-left:2px}.robux-intro{display:flex;align-items:flex-start;gap:24px;min-height:170px;padding:25px 27px 9px;background:#fff;box-shadow:0 1px 12px #0002}.robux-symbol{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#00bd5c;color:#fff;font-size:38px;font-weight:700}.robux-intro p{margin:0;line-height:28px;font-size:15px;font-weight:300}.robux-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;margin-top:24px}.robux-grid[hidden],.robux-rewards[hidden]{display:none}.robux-card{min-height:181px;padding:20px 24px 15px;background:#fff;box-shadow:0 1px 12px #0002}.robux-card .number{color:#777;font-size:43px;font-weight:300;line-height:1.25}.robux-card .unit{color:#aaa;font-size:31px;font-weight:300}.robux-card button{width:100%;height:39px;border:0;border-radius:2px;background:#00bb59;color:#fff;font-family:Georgia,serif;font-size:16px;cursor:pointer}.robux-card button:hover:not(:disabled){background:#009e4d}.robux-card button:disabled{opacity:.65;cursor:wait}.robux-card small{display:block;margin-top:8px;color:#777}.robux-rewards{margin-top:28px;padding:17px 24px;background:#fff;box-shadow:0 1px 12px #0002}.robux-rewards h2{margin:0 0 10px;font-size:24px;font-weight:300}.reward-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0}.reward-row a{display:inline-flex;align-items:center;gap:5px;color:#0075be;text-decoration:underline}.reward-row img{width:18px;height:18px;border-radius:50%}.reward-row button{min-width:90px;padding:6px 9px;border:0;background:#00bb59;color:#fff;cursor:pointer}.reward-row button:disabled{background:#888;cursor:default}.robux-rewards p{margin:8px 0 0;color:#777;font-size:12px}.robux-status{min-height:20px;color:#a33}.robux-status.success{color:#078b45}@media(max-width:850px){.robux-main{margin-left:52px}}@media(max-width:700px){.robux-grid{grid-template-columns:repeat(2,1fr)}.robux-intro p br{display:none}}@media(max-width:540px){.robux-main{margin-left:0}.robux-page h1{font-size:34px}.robux-grid{grid-template-columns:1fr}.robux-intro{min-height:0;padding:18px;gap:12px}.robux-symbol{width:55px;height:55px;font-size:25px}.robux-intro p{line-height:22px}}
+.billing-tabs { display:flex; gap:4px; margin:18px 0; border-bottom:1px solid #bbb; }
+.billing-tabs button { padding:8px 14px; border:1px solid #bbb; border-bottom:0; background:#eee; color:#333; cursor:pointer; }
+.billing-tabs button.selected { background:#fff; font-weight:700; }
+.billing-panel[hidden] { display:none; }
+.billing-panel > h2 { margin:20px 0 8px; font-size:22px; font-weight:400; }
+.sales-total { margin:8px 0 18px; color:#555; }
+.robux-grant[hidden] { display:none; }
+.robux-grant { margin-top:24px; padding:20px 24px; background:#fff; box-shadow:0 1px 12px #0002; }
+.robux-grant h2 { margin:0 0 14px; font-size:24px; font-weight:300; }
+.robux-grant form { display:flex; flex-wrap:wrap; align-items:end; gap:12px; }
+.robux-grant label { display:grid; gap:5px; min-width:160px; flex:1; color:#555; font-size:13px; }
+.robux-grant input { box-sizing:border-box; width:100%; height:38px; padding:0 10px; border:1px solid #bbb; border-radius:2px; font:inherit; font-size:15px; }
+.robux-grant button { height:38px; padding:0 18px; border:0; border-radius:2px; background:#00bb59; color:#fff; cursor:pointer; }
+.robux-grant button:disabled { opacity:.6; cursor:wait; }
+#robux-grant-status { min-height:18px; margin:11px 0 0; color:#a33; font-size:14px; }
+#robux-grant-status.success { color:#078b45; }
+#robux-grant-status a { display:inline-flex; align-items:center; gap:5px; color:inherit; }
+#robux-grant-status img { width:18px; height:18px; border-radius:50%; }
+.sales-total strong { color:#333; }
+.sales-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:18px; padding:12px 0; border-top:1px solid #ddd; }
+.sales-row div { display:grid; gap:4px; }
+.sales-row span,.sales-row time { color:#777; font-size:12px; }
+.sales-row > strong { color:#237a37; }
+@media(max-width:520px) { .sales-row { grid-template-columns:minmax(0,1fr) auto; gap:8px; } .sales-row time { grid-column:1/-1; } }

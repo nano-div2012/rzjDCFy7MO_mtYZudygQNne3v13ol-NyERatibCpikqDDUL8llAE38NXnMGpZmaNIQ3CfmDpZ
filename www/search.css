@@ -1,0 +1,36 @@
+.search-main { min-height: calc(100dvh - var(--chrome-h)); margin-left: var(--sidebar-w); padding: 12px 22px 36px; background: #e4e4e4; }
+.search-content { width: min(970px, 100%); margin: 0 auto; }
+.search-main.search-games .search-content { width: 100%; }
+.search-content h1 { margin: 0 0 8px; font-size: 23px; font-weight: 300; }
+.results-form { display: flex; height: 38px; margin-bottom: 22px; border: 1px solid #bcbcbc; border-radius: 3px; background: #fff; box-shadow: 0 1px 2px #0001; }
+.results-form input { flex: 1; min-width: 0; padding: 0 12px; border: 0; outline: none; background: transparent; color: #333; font-size: 16px; }
+.results-form button { display: grid; place-items: center; width: 39px; border: 0; background: transparent; color: #555; cursor: pointer; }
+.results-form button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.results-form:focus-within { border-color: #00a4e9; }
+.search-games .results-form { max-width: 970px; }
+.people-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.person-result { display: flex; align-items: flex-start; gap: 11px; min-width: 0; height: 115px; padding: 11px; background: #fff; box-shadow: 0 1px 4px #0003; }
+.person-result-portrait { position: relative; display: block; flex: none; width: 92px; height: 92px; }
+.person-result-portrait > img { display: block; width: 100%; height: 100%; border: 1px solid #ccc; border-radius: 50%; background: #f7f7f7; object-fit: cover; }
+.person-result .activity-badge { position: absolute; right: -2px; bottom: -2px; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; color: #fff; }
+.person-result .activity-badge img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.person-result .activity-online { background: #00a2ff; }
+.person-result .activity-playing { background: #00b06f; }
+.person-result .activity-studio { background: #f68802; }
+.person-result-name { overflow: hidden; padding-top: 3px; color: #444; font-size: 15px; white-space: nowrap; text-overflow: ellipsis; }
+.person-result:hover .person-result-name { color: #008fce; }
+.games-grid-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 9px; }
+.game-result { display: flex; flex-direction: column; min-width: 0; height: 215px; overflow: hidden; border: 1px solid #ccc; border-radius: 2px; background: #fff; box-shadow: 0 1px 3px #0003; }
+.game-result img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #bbb; }
+.game-result-name { display: block; overflow: hidden; padding: 5px 5px 0; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
+.game-result-playing { padding: 3px 5px; color: #888; font-size: 11px; }
+.game-result-rating { display: flex; gap: 3px; margin: auto 5px 6px; border-top: 1px solid #ddd; padding-top: 4px; }
+.game-result-rating i { width: 18px; height: 5px; background: #aaa; }
+.results-empty { margin: 0; padding: 16px; background: #bdbdbd; color: #777; text-align: center; }
+.results-pagination { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0; }
+.results-pagination button { min-width: 29px; height: 29px; border: 0; border-radius: 3px; background: #f4f4f4; color: #aaa; font-size: 19px; cursor: pointer; }
+.results-pagination button:not(:disabled) { color: #555; }
+.results-pagination span { font-size: 13px; }
+.person-result:focus-visible, .game-result:focus-visible, .results-pagination button:focus-visible { outline: 2px solid #00a5eb; outline-offset: 2px; }
+@media (max-width: 850px) { .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .search-main { padding: 10px; } .people-grid { grid-template-columns: 1fr; } .games-grid-results { grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); } .game-result { height: 195px; } .person-result { height: 100px; } .person-result-portrait { width: 78px; height: 78px; } .person-result .activity-badge { width: 31px; height: 31px; } }

@@ -1,0 +1,17 @@
+/* The shared site chrome stays visible while each page's content loads. */
+body.page-loading > main { visibility: hidden; }
+.page-loading-indicator {
+  position: fixed;
+  z-index: 3;
+  inset: var(--chrome-h) 0 0 var(--sidebar-w);
+  display: grid;
+  place-items: center;
+  background: #e4e4e4;
+}
+.page-loading-indicator img { display: block; width: 164px; height: 48px; }
+
+/* The home page supplies the persistent chrome for pages opened in its frame. */
+html.framed .site-header, html.framed .site-sidebar { display: none; }
+html.framed body { zoom: 1 !important; }
+html.framed main { margin-left: 0; min-height: 100dvh; }
+html.framed .page-loading-indicator { inset: 0; }

@@ -1,0 +1,194 @@
+.avatar-main { min-height: calc(100dvh - var(--chrome-h)); margin-left: var(--sidebar-w); background: #fff; }
+.avatar-shell { width: min(694px, calc(100% - 28px)); margin: 0 auto; padding-top: 19px; }
+.avatar-shell h1 { margin: 0 0 17px; color: #3b3b3b; font-size: 21px; line-height: 25px; font-weight: 700; }
+.avatar-columns { display: grid; grid-template-columns: 256px minmax(0, 1fr); gap: 18px; }
+.avatar-preview-wrap { display: flex; align-items: flex-start; justify-content: center; height: 311px; }
+.avatar-preview-wrap img { width: 250px; height: 280px; object-fit: contain; }
+.colors-section h2, .currently-heading { margin: 0; color: #3b3b3b; font-size: 21px; font-weight: 400; line-height: 27px; }
+.colors-section p { margin: 5px 0 7px; font-size: 10px; text-align: center; }
+.body-diagram { position: relative; width: 180px; height: 204px; margin: 0 auto; }
+.body-part { position: absolute; padding: 0; border: 0; cursor: pointer; }
+.body-part:hover, .body-part:focus-visible { outline: 2px solid #222; outline-offset: 2px; }
+.body-part.head { left: 72px; top: 0; width: 34px; height: 34px; }
+.body-part.torso { left: 57px; top: 38px; width: 64px; height: 66px; }
+.body-part.left-arm { left: 22px; top: 38px; width: 31px; height: 66px; }
+.body-part.right-arm { left: 125px; top: 38px; width: 31px; height: 66px; }
+.body-part.left-leg { left: 57px; top: 108px; width: 29px; height: 66px; }
+.body-part.right-leg { left: 90px; top: 108px; width: 29px; height: 66px; }
+#body-color-picker { position: fixed; z-index: -1; width: 1px; height: 1px; opacity: 0; }
+.wardrobe-tabs { display: flex; align-items: end; height: 29px; border-bottom: 1px solid #ccc; }
+.wardrobe-tabs button { height: 27px; padding: 0 7px; border: 1px solid #bdbdbd; color: #333; background: #e2e2e2; font-size: 12px; font-weight: 700; cursor: pointer; }
+.wardrobe-tabs button.selected { height: 28px; border-color: #ccc; border-bottom-color: #fff; background: #fff; }
+.wardrobe-tabs button:hover:not(.selected) { background: #d5d5d5; }
+.wardrobe-tabs button:focus-visible { outline: 2px solid #006bc8; outline-offset: 2px; }
+#roblox-import-tab { position: relative; margin-right: 18px; }
+.beta-badge { position: absolute; top: -9px; right: -18px; z-index: 2; padding: 2px 4px; color: #fff; background: #f28c18; font-size: 8px; line-height: 11px; }
+.outfits-panel { display: flex; flex-direction: column; min-height: 351px; }
+.outfits-toolbar { display: flex; justify-content: flex-end; padding: 20px 8px 12px; }
+.outfits-toolbar button { padding: 6px 8px; border: 1px solid #858585; color: #3b3b3b; background: #f5f5f5; font-size: 11px; cursor: pointer; }
+.outfits-toolbar button:hover { background: #e7e7e7; }
+.outfits-toolbar button:disabled { opacity: .6; cursor: wait; }
+.outfit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; align-content: start; flex: 1; padding: 0 8px; }
+.outfit-card { position: relative; min-width: 0; color: #333; font-size: 10px; }
+.outfit-thumbnail { display: block; width: 100%; height: 103px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.outfit-thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.outfit-card-menu-button { position: absolute; top: 0; right: 0; z-index: 2; min-width: 32px; height: 23px; padding: 0 3px; border: 1px solid #888; color: #666; background: #eee; font-size: 11px; cursor: pointer; }
+.outfit-card-menu-button:hover, .outfit-card-menu-button[aria-expanded="true"] { background: #dedede; }
+.outfit-card-menu { position: absolute; top: 22px; right: 0; z-index: 3; width: 77px; padding: 3px 0; border: 1px solid #888; background: #f1f1f1; box-shadow: 1px 2px 2px #0002; }
+.outfit-card-menu button { display: block; width: 100%; padding: 4px 8px; border: 0; color: #333; background: transparent; font-size: 10px; text-align: left; cursor: pointer; }
+.outfit-card-menu button:hover { background: #d7d7d7; }
+.outfit-card-name { display: block; margin-top: 4px; overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.outfit-card-date { display: block; margin-top: 4px; color: #888; font-size: 9px; }
+.outfit-status { min-height: 15px; margin: 0 8px 5px; color: #a33; font-size: 10px; }
+.outfit-pagination { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 37px; border-bottom: 1px solid #ccc; font-size: 10px; }
+.outfit-pagination button { width: 24px; height: 25px; padding: 0; border: 1px solid #bbb; color: #888; background: #f3f3f3; font-size: 11px; cursor: pointer; }
+.outfit-pagination button:disabled { color: #c8c8c8; cursor: default; }
+.outfit-dialog-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(0, 0, 0, .42); }
+.outfit-dialog { width: min(450px, 100%); border: 6px solid #777; background: #fff; box-shadow: 0 1px 3px #0005; color: #383838; }
+.outfit-dialog-header { position: relative; display: flex; align-items: center; justify-content: center; min-height: 47px; padding: 5px 28px; background: #e5e5e5; }
+.outfit-dialog-header h2 { margin: 0; font-size: 25px; line-height: 30px; font-weight: 700; text-align: center; }
+.outfit-dialog-close { position: absolute; top: 7px; right: 6px; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: #777; font-size: 17px; font-weight: 700; line-height: 15px; cursor: pointer; }
+.outfit-dialog form { padding: 12px 10px 13px; text-align: center; }
+.outfit-dialog form > p:first-child { margin: 0 0 10px; font-size: 12px; font-weight: 700; }
+.outfit-dialog label { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 12px; }
+.outfit-dialog input { width: 174px; height: 26px; padding: 2px 5px; border: 1px solid #aaa; background: #fff; font-size: 12px; }
+.outfit-dialog-error { margin: 8px 0 0; color: #a33; font-size: 11px; }
+.outfit-dialog-actions { display: flex; justify-content: center; gap: 5px; margin-top: 11px; }
+.outfit-dialog-actions button { min-width: 83px; height: 45px; padding: 0 12px; border: 1px solid #777; color: #fff; font-family: "Source Sans Pro", Arial, sans-serif; font-size: 18px; font-weight: 300; cursor: pointer; }
+.outfit-dialog-primary { background: linear-gradient(#1682f5, #0052bf); }
+.outfit-dialog-secondary { background: linear-gradient(#888, #555); }
+.outfit-dialog-actions button:disabled { opacity: .65; cursor: wait; }
+.avatar-categories { display: flex; flex-wrap: wrap; align-content: start; justify-content: center; column-gap: 10px; row-gap: 3px; min-height: 56px; padding: 14px 3px 6px; color: #005cb9; font-size: 10px; line-height: 16px; }
+.avatar-categories span { opacity: .65; cursor: default; }
+.avatar-categories strong { padding: 0 4px; background: #e7e7e7; font-weight: 400; }
+.avatar-categories button { padding: 0; border: 0; color: inherit; background: none; font-size: inherit; line-height: inherit; cursor: pointer; }
+.avatar-categories button.selected { padding: 0 4px; background: #e7e7e7; }
+.clothing-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 295px; padding: 12px 8px; font-size: 11px; }
+.clothing-panel[hidden], #tshirt-price-label[hidden], #tshirt-upload-note[hidden], #clothing-template-download[hidden] { display: none; }
+#tshirt-upload-note { color: #666; }
+.clothing-panel img { width: 94px; height: 90px; object-fit: contain; }
+.clothing-panel button { padding: 2px 8px; border: 0; color: #fff; background: #0761c5; font-size: 10px; cursor: pointer; }
+.clothing-panel button:hover { background: #004b9e; }
+.clothing-panel a { color: #005bb8; text-decoration: underline; }
+.clothing-panel p { min-height: 15px; margin: 0; color: #a33; }
+.face-grid { display: grid; grid-template-columns: repeat(5, 1fr); align-content: start; min-height: 295px; }
+.wardrobe-pagination { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px; min-height: 37px; padding: 5px 4px; border-top: 1px solid #ccc; color: #005bb8; font-size: 11px; }
+.wardrobe-pagination[hidden] { display: none; }
+.wardrobe-pagination button { min-height: 23px; padding: 2px 4px; border: 0; color: #005bb8; background: transparent; font: inherit; cursor: pointer; }
+.wardrobe-pagination button:hover:not(:disabled) { text-decoration: underline; }
+.wardrobe-pagination button:disabled { color: #999; cursor: default; }
+.wardrobe-pagination .wardrobe-page-numbers { display: inline-flex; gap: 3px; }
+.wardrobe-pagination .wardrobe-page-numbers button { min-width: 22px; padding: 2px 5px; }
+.wardrobe-pagination .wardrobe-page-numbers button.is-current { border: 1px solid #ccc; color: #333; background: #e7e7e7; text-decoration: none; }
+.wardrobe-page-jump { box-sizing: border-box; width: 38px; height: 23px; padding: 1px 3px; border: 1px solid #ccc; color: #333; background: #fff; font: inherit; text-align: center; }
+.wardrobe-page-jump::placeholder { color: #005bb8; opacity: 1; }
+.wardrobe-page-jump[hidden] { display: none; }
+.face-card { display: flex; flex-direction: column; align-items: center; min-width: 0; color: #005bb8; font-size: 10px; text-align: center; }
+.inventory-item-image-link { display: block; color: inherit; cursor: pointer; }
+.inventory-item-image-link:hover { opacity: .82; }
+.face-card img { display: block; width: 75px; height: 75px; margin: 2px auto 5px; object-fit: contain; }
+.face-card .face-action { align-self: center; min-height: 17px; padding: 1px 6px; border: 0; border-radius: 0; color: #fff; background: #0761c5; font-size: 10px; line-height: 15px; cursor: pointer; }
+.face-card .face-action:hover:not(:disabled) { background: #004b9e; }
+.face-card .face-action:disabled { cursor: default; }
+.face-card .face-name { display: block; max-width: 100%; margin-top: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hat-model { width: 75px; height: 75px; margin: 2px auto 5px; }
+.hat-model canvas { display: block; width: 100%; height: 100%; }
+.hat-empty { grid-column: 1 / -1; padding: 24px 8px; color: #555; font-size: 11px; text-align: center; }
+.hat-empty a { color: #005bb8; text-decoration: underline; }
+.worn-hat-preview { width: 75px; height: 75px; margin: 2px auto 5px; }
+.worn-hat-preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.currently-heading { padding-top: 16px; border-top: 1px solid #ccc; }
+.worn-grid { min-height: 140px; padding-top: 8px; }
+.avatar-save-status { min-height: 16px; margin: 0; color: #a33; font-size: 11px; }
+.sidebar-links > a[href="./avatar.html"]:hover,
+.sidebar-links > a[href="./avatar.html"].active { color: #F68904; }
+.sidebar-links > a[href="./avatar.html"]:hover svg,
+.sidebar-links > a[href="./avatar.html"].active svg { stroke: #F68904; }
+.phone-avatar-tabs { display: none; }
+
+@media (max-width: 800px) {
+  .avatar-main { margin-left: 52px; }
+  .avatar-shell { width: min(694px, calc(100% - 26px)); }
+}
+@media (max-width: 650px) {
+  .avatar-columns { grid-template-columns: 1fr; gap: 24px; }
+  .avatar-left { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .avatar-preview-wrap { height: 235px; }
+  .avatar-preview-wrap img { width: 100%; height: 235px; }
+  .colors-section h2 { font-size: 18px; }
+  .body-diagram { transform: scale(.8); transform-origin: top center; }
+  .face-grid { min-height: 145px; }
+  .outfits-panel { min-height: 295px; }
+}
+@media (max-width: 540px) {
+  .avatar-main { margin-left: 0; }
+  .avatar-shell { padding-top: 16px; }
+  .face-grid { grid-template-columns: repeat(3, 1fr); row-gap: 12px; }
+  .outfit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+html.phone-embedded, html.phone-embedded body { min-height: 100%; height: 100%; }
+html.phone-embedded body { overflow: auto; background: #fff; }
+html.phone-embedded .site-header, html.phone-embedded .site-sidebar { display: none !important; }
+html.phone-embedded .avatar-main { min-height: 100%; margin: 0; background: #fff; }
+html.phone-embedded .avatar-shell { width: 100%; margin: 0; padding: 0; }
+html.phone-embedded .avatar-shell > h1 { display: none; }
+html.phone-embedded .avatar-columns { display: flex; flex-direction: column; gap: 0; }
+html.phone-embedded .avatar-left { display: flex; flex-direction: column; }
+html.phone-embedded .avatar-preview-wrap { order: 0; height: min(38vh, 310px); min-height: 230px; padding: 6px 0; background: #fff; }
+html.phone-embedded .avatar-preview-wrap img { width: min(82vw, 280px); height: 100%; object-fit: contain; }
+html.phone-embedded .colors-section { order: 2; padding: 8px 12px; background: #f1f1f1; }
+html.phone-embedded .colors-section h2 { font-size: 18px; }
+html.phone-embedded .colors-section p { font-size: 12px; }
+html.phone-embedded .body-diagram { display: block; height: 150px; transform: scale(.72); transform-origin: top center; }
+html.phone-embedded .avatar-right { order: 1; width: 100%; }
+html.phone-embedded .wardrobe-tabs { height: 50px; justify-content: space-around; border-top: 1px solid #ddd; border-bottom: 1px solid #ccc; }
+html.phone-embedded .wardrobe-tabs button { flex: 1; height: 100%; border: 0; border-right: 1px solid #ddd; background: #fff; font-size: 15px; }
+html.phone-embedded .wardrobe-tabs button.selected { height: 100%; border-bottom: 3px solid #f49b16; color: #d88000; }
+html.phone-embedded .outfit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; padding: 8px; }
+html.phone-embedded .outfit-thumbnail { height: min(22vw, 105px); }
+html.phone-embedded .outfit-card { font-size: 12px; }
+html.phone-embedded .avatar-columns { display: flex; flex-direction: column; gap: 0; }
+html.phone-embedded .avatar-left { display: block; order: 0; }
+html.phone-embedded .avatar-preview-wrap { height: min(39vh, 330px); min-height: 250px; padding: 5px 0; background: #fff; }
+html.phone-embedded .avatar-preview-wrap img { width: min(88vw, 330px); height: 100%; }
+html.phone-embedded .colors-section { display: none; }
+html.phone-embedded .phone-avatar-tabs { display: grid; grid-template-columns: repeat(5, 1fr); order: 1; height: 56px; border-top: 1px solid #ddd; border-bottom: 1px solid #ccc; background: #fff; }
+html.phone-embedded .phone-avatar-tabs button { display: grid; place-items: center; padding: 0; border: 0; border-right: 1px solid #ddd; color: #444; background: #fff; }
+html.phone-embedded .phone-avatar-tabs button.selected { box-shadow: inset 0 -4px #f3a019; color: #ea9200; }
+html.phone-embedded .phone-avatar-tabs svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html.phone-embedded .avatar-right { order: 2; width: 100%; }
+html.phone-embedded .wardrobe-tabs, html.phone-embedded .avatar-categories, html.phone-embedded .currently-heading, html.phone-embedded .worn-grid { display: none !important; }
+html.phone-embedded #wardrobe-panel { display: block; }
+html.phone-embedded .face-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; min-height: 0; padding: 8px; background: #e7e7e7; }
+html.phone-embedded .face-card { min-height: 92px; }
+html.phone-embedded .outfits-panel { min-height: 0; }
+html.phone-embedded.phone-recent-view .currently-heading { display: block !important; margin: 0; padding: 14px 12px 7px; border: 0; background: #e7e7e7; font-size: 18px; }
+html.phone-embedded.phone-recent-view .worn-grid { display: grid !important; }
+
+.owned-clothing{display:flex;flex-wrap:wrap;gap:8px;width:100%}.owned-clothing-card{display:flex;flex-direction:column;align-items:center;width:90px;gap:3px;font-size:11px}.owned-clothing-card img{width:80px;height:80px;object-fit:contain;border:1px solid #ddd}.owned-clothing-card strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.owned-clothing-card a{font-size:10px}.clothing-name-label{display:grid;gap:3px}.clothing-name-label input{width:175px;padding:4px;border:1px solid #aaa}
+
+.roblox-import-panel { min-height: 351px; padding: 24px 16px; }
+.roblox-import-form > label { display: block; margin-bottom: 6px; color: #444; font-size: 12px; font-weight: 700; }
+.roblox-import-entry { display: flex; gap: 6px; }
+.roblox-import-entry input { min-width: 0; flex: 1; height: 32px; padding: 5px 8px; border: 1px solid #aaa; font: inherit; }
+.roblox-import-entry button { min-width: 72px; border: 1px solid #0052a8; color: #fff; background: #0874d1; font-weight: 700; cursor: pointer; }
+#roblox-import-status, #roblox-result-status { min-height: 18px; margin: 10px 0; color: #a33; font-size: 11px; }
+.roblox-result-backdrop { position: fixed; z-index: 1100; inset: 0; display: grid; place-items: center; padding: 18px; background: #0008; }
+.roblox-result-backdrop[hidden] { display: none; }
+.roblox-result-dialog { width: min(590px, 100%); border: 1px solid #aaa; background: white; box-shadow: 0 8px 32px #0004; }
+.roblox-result-dialog > header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #ddd; }
+.roblox-result-dialog > header h2 { margin: 0; color: #258642; font-size: 22px; }
+.roblox-result-dialog > header button { border: 0; color: #555; background: transparent; font-size: 27px; cursor: pointer; }
+.roblox-result-content { display: grid; grid-template-columns: 210px 1fr; gap: 18px; padding: 14px; }
+.roblox-result-content > img { width: 210px; height: 250px; object-fit: contain; background: #f4f4f4; }
+.roblox-result-details > p:first-child { margin-top: 0; color: #444; font-size: 12px; }
+.roblox-import-item { display: flex; align-items: flex-start; gap: 7px; margin: 9px 0; color: #333; font-size: 12px; }
+.roblox-import-item input { margin: 2px 0 0; }
+#roblox-result-buy { width: 100%; min-height: 39px; border: 0; color: white; background: #159447; font-weight: 700; cursor: pointer; }
+#roblox-result-buy:disabled { background: #888; cursor: default; }
+.roblox-result-dialog [hidden], .roblox-import-panel[hidden] { display: none; }
+@media (max-width: 540px) { .roblox-result-content { grid-template-columns: 1fr; } .roblox-result-content > img { width: 100%; height: 220px; } }
+.rig-picker{display:flex;align-items:center;gap:8px;margin:0 0 16px}.rig-picker button{border:1px solid #c6cbd2;border-radius:6px;background:#fff;color:#303944;padding:7px 14px;font-weight:700;cursor:pointer}.rig-picker button[aria-pressed="true"]{background:#1672ce;border-color:#1672ce;color:#fff}#rig-save-status{font-size:12px;color:#65717d}.avatar-shell.r15-mode .wardrobe-tabs,.avatar-shell.r15-mode #wardrobe-panel,.avatar-shell.r15-mode #outfits-panel,.avatar-shell.r15-mode #roblox-import-panel{display:none!important}.avatar-shell.r15-mode .colors-section>p,.avatar-shell.r15-mode .body-diagram,.avatar-shell.r15-mode #body-color-picker{display:none!important}#r15-color-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:360px;overflow:auto}#r15-color-list label{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #e2e5e9;border-radius:6px;padding:5px 7px;font-size:12px}#r15-color-list input{width:28px;height:26px;padding:0;border:0;background:none;cursor:pointer}
+.avatar-shell #r15-color-list[hidden]{display:none}
+.r15-face-picker{align-items:center;gap:8px;margin:0 0 10px;font-size:13px}.r15-face-picker select{max-width:170px;border:1px solid #ccd2d9;border-radius:5px;padding:6px;background:#fff}.r15-face-picker[hidden]{display:none!important}.avatar-shell.r15-mode .r15-face-picker{display:flex}

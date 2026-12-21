@@ -1,0 +1,11 @@
+.hh-status{position:absolute;z-index:18;top:42px;left:50%;transform:translateX(-50%);min-width:240px;max-width:min(720px,90vw);text-align:center;color:#fff;font:700 21px/1.2 Arial,sans-serif;text-shadow:1px 2px 2px #000,-1px -1px 2px #000;pointer-events:none;white-space:nowrap}
+.hh-status.hh-event{font-size:22px;color:#fff3a0}
+.hh-status.hh-empty{display:none}
+.hh-counter{position:absolute;z-index:18;top:44px;right:16px;color:#fff;font:700 15px Arial,sans-serif;text-shadow:1px 1px 2px #000,-1px -1px 2px #000;pointer-events:none;text-align:right}
+.hh-counter span{display:block;margin-bottom:3px}
+.hh-darkness{position:absolute;inset:0;z-index:10;background:#090c18;opacity:0;pointer-events:none;transition:opacity .35s}
+.hh-darkness.on{opacity:.72}
+@media(max-width:600px){.hh-status{top:50px;font-size:16px;min-width:0;white-space:normal}.hh-status.hh-event{font-size:17px}.hh-counter{top:87px;right:9px;font-size:12px}}
+body.mobile-interface .hh-status{top:34px;max-width:min(440px,76vw);min-width:0;font-size:14px;white-space:normal}
+body.mobile-interface .hh-status.hh-event{font-size:15px}
+body.mobile-interface .hh-counter{top:34px;right:8px;font-size:11px}
